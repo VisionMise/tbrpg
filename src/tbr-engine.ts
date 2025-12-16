@@ -7,6 +7,8 @@
 import { Scene, FrameInput, InputState } from "./types.js";
 import { keyboardMouse } from "./controls/keyboardmouse.js";
 import { gamepad } from "./controls/gamepad.js";
+import { music } from "./sound/music.js";
+import { sfx } from "./sound/effects.js";
 // Single entry point: import scenes here so they are included in the build
 import "./world/overworld.js";
 import "./world/title.js";
@@ -24,6 +26,9 @@ class tbrEngine {
 
 	private virtualWidth = 320;
 	private virtualHeight = 180;
+
+	/** Whether audio has been initialized (requires user interaction). */
+	private audioInitialized = false;
 
 	/** Initialize the engine with a canvas and virtual resolution. */
 	init(canvas: HTMLCanvasElement, virtualWidth = 320, virtualHeight = 180) {
@@ -44,7 +49,33 @@ class tbrEngine {
 		window.addEventListener("blur", () => {
 			keyboardMouse.reset();
 			gamepad.reset();
+			// Pause audio when window loses focus
+			if (this.audioInitialized) {
+				music.pause();
+			}
 		});
+
+		// Resume audio when window gains focus
+		window.addEventListener("focus", () => {
+			if (this.audioInitialized) {
+				music.resume();
+			}
+		});
+
+		// Initialize audio on first user interaction (browser autoplay policy)
+		const initAudio = () => {
+			if (!this.audioInitialized) {
+				music.init();
+				sfx.init();
+				this.audioInitialized = true;
+				console.log("[Engine] Audio initialized");
+			}
+		};
+
+		// Listen for user interaction to init audio
+		window.addEventListener("keydown", initAudio, { once: true });
+		window.addEventListener("click", initAudio, { once: true });
+		window.addEventListener("touchstart", initAudio, { once: true });
 	}
 
 	/** Set the virtual resolution used for integer scaling. */

@@ -53,14 +53,14 @@
 
 ---
 
-## Milestone 3: Audio System (v0.3.0)
+## Milestone 3: Audio System (v0.3.0) ✅ COMPLETE
 **Goal:** Background music and sound effects via Web Audio API
 
 ### Tasks
-- [ ] 3.1 Implement MusicManager (looping BGM, fade in/out)
-- [ ] 3.2 Implement SFXManager (one-shot effects, pooling)
-- [ ] 3.3 Add volume controls and mute toggle
-- [ ] 3.4 Wire audio to engine lifecycle (pause/resume on blur)
+- [x] 3.1 Implement MusicManager (looping BGM, fade in/out)
+- [x] 3.2 Implement SFXManager (one-shot effects, pooling)
+- [x] 3.3 Add volume controls and mute toggle
+- [x] 3.4 Wire audio to engine lifecycle (pause/resume on blur)
 
 ---
 

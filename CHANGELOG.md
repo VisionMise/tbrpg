@@ -38,3 +38,11 @@
 - Player movement is now tile-based (16×16 grid) with smooth interpolation between tiles.
 - Camera automatically follows player and clamps to map boundaries.
 
+## [0.3.0] - 2025-12-16 (Milestone 3: Audio System)
+### Added
+- **MusicManager**: `sound/music.ts` with Web Audio API, looping BGM, fade in/out, volume control.
+- **SFXManager**: `sound/effects.ts` with one-shot playback, sound pooling, pitch variation, preloading.
+- **Audio Integration**: Engine auto-initializes audio on first user interaction (browser autoplay policy).
+- **Auto Pause/Resume**: Audio pauses on window blur and resumes on focus.
+- **Volume Controls**: Both managers support setVolume(), setMuted(), toggleMute().
+
