@@ -28,12 +28,27 @@ export interface GameObject {
 	draw(ctx: CanvasRenderingContext2D): void;
 }
 
+/**
+ * Combined input state for the current frame.
+ * Provides both held (continuous) and just-pressed (edge-triggered) states.
+ */
+export interface FrameInput {
+	/** Actions currently held down (continuous). */
+	held: InputState;
+	/** Actions that were just pressed this frame (edge-triggered). */
+	justPressed: InputState;
+}
+
 /** Scene lifecycle contract. Scenes manage their own objects and UI. */
 export interface Scene {
 	/** Called once when the scene becomes active. */
 	init(): void;
-	/** Called every frame with delta time in seconds. */
-	update(dt: number): void;
+	/**
+	 * Called every frame with delta time and input state.
+	 * @param dt Delta time in seconds since last frame.
+	 * @param input Combined input state (held + just pressed).
+	 */
+	update(dt: number, input: FrameInput): void;
 	/** Called every frame to render the scene. */
 	render(ctx: CanvasRenderingContext2D): void;
 	/** Called once when the scene is replaced or the app exits. */

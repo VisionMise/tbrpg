@@ -10,3 +10,31 @@
 - `saveLoad` scene reusing `MenuBase` (localStorage-backed) and wired from Title (Continue).
 - JSDoc comments across `tbr-engine.ts` and `types.ts` per commenting standards.
 
+## [0.1.0] - 2025-12-16 (Milestone 1: Core Infrastructure)
+### Added
+- **Input System**: `keyboardmouse.ts` with keyboard→Action mapping, key state tracking, polling API.
+- **Gamepad Support**: `gamepad.ts` with Gamepad API→Action mapping, deadzone handling, edge detection.
+- **FrameInput**: New `FrameInput` type combining held and just-pressed states for unified input handling.
+- **BaseGameObject**: Abstract base class with position, velocity, collision detection, sprite support.
+- **CanvasLayer**: Z-ordered rendering layer system (background, terrain, entities, effects, UI).
+- **Overworld Demo**: Interactive player movement with arrow/WASD keys and grid visualization.
+
+### Changed
+- `Scene.update()` now receives `FrameInput` parameter for input handling.
+- `MenuBase` refactored to use `handleInput(FrameInput)` instead of raw `handleKey(KeyboardEvent)`.
+- Removed manual keydown/keyup listeners from scenes; input now flows through engine.
+- Engine initializes input managers and polls each frame automatically.
+
+## [0.2.0] - 2025-12-16 (Milestone 2: Player & Movement)
+### Added
+- **Player Entity**: `entities/player.ts` with grid-based movement, directional facing, collision checking.
+- **TileMap System**: `world/map/tileMap.ts` with tile types, collision data, and placeholder rendering.
+- **Camera System**: `rendering/camera.ts` with smooth following, world bounds clamping, and viewport transforms.
+- **Test Map**: `createTestMap()` function generating a 30×20 tile map with walls, water, paths, and grass.
+- **HUD Overlay**: Overworld now shows control hints and player tile position.
+
+### Changed
+- Overworld scene completely rewritten to use Player, TileMap, and Camera systems.
+- Player movement is now tile-based (16×16 grid) with smooth interpolation between tiles.
+- Camera automatically follows player and clamps to map boundaries.
+

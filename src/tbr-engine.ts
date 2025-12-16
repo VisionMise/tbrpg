@@ -4,7 +4,9 @@
  * Owns the main loop, scene registry, and pixel-perfect scaling for Canvas 2D.
  * This file is the single module entry point imported by index.html.
  */
-import { Scene } from "./types.js";
+import { Scene, FrameInput, InputState } from "./types.js";
+import { keyboardMouse } from "./controls/keyboardmouse.js";
+import { gamepad } from "./controls/gamepad.js";
 // Single entry point: import scenes here so they are included in the build
 import "./world/overworld.js";
 import "./world/title.js";
@@ -34,6 +36,15 @@ class tbrEngine {
 		window.addEventListener("resize", () => this.resizeToDisplay());
 		// Pixel-perfect output
 		this.ctx.imageSmoothingEnabled = false;
+
+		// Initialize input managers
+		keyboardMouse.init();
+
+		// Reset input when window loses focus to prevent stuck keys
+		window.addEventListener("blur", () => {
+			keyboardMouse.reset();
+			gamepad.reset();
+		});
 	}
 
 	/** Set the virtual resolution used for integer scaling. */
@@ -72,11 +83,14 @@ class tbrEngine {
 		const dt = (time - this.lastTime) / 1000;
 		this.lastTime = time;
 
+		// Poll input from all sources and combine
+		const input = this.pollInput();
+
 		const scene = this.currentSceneName ? this.scenes.get(this.currentSceneName) : null;
 		if (scene) {
 			// Clear and set up pixel-perfect scaling
 			this.clearWithVirtualScale();
-			scene.update(dt);
+			scene.update(dt, input);
 			this.ctx.save();
 			const { scale, offsetX, offsetY } = this.computeScale();
 			this.ctx.translate(offsetX, offsetY);
@@ -84,8 +98,40 @@ class tbrEngine {
 			scene.render(this.ctx);
 			this.ctx.restore();
 		}
+
+		// Clear edge-triggered input state after processing
+		keyboardMouse.endFrame();
+		gamepad.endFrame();
+
 		requestAnimationFrame(this.tick);
 	};
+
+	/**
+	 * Poll all input sources and combine into a single FrameInput.
+	 * Merges keyboard/mouse and gamepad input together.
+	 */
+	private pollInput(): FrameInput {
+		// Poll held state from both sources
+		const kbHeld = keyboardMouse.poll();
+		const gpHeld = gamepad.poll();
+
+		// Poll just-pressed state from both sources
+		const kbJust = keyboardMouse.pollJustPressed();
+		const gpJust = gamepad.pollJustPressed();
+
+		// Merge: if either source has the action, include it
+		const held: InputState = { ...kbHeld };
+		const justPressed: InputState = { ...kbJust };
+
+		for (const key of Object.keys(gpHeld) as (keyof InputState)[]) {
+			if (gpHeld[key]) held[key] = true;
+		}
+		for (const key of Object.keys(gpJust) as (keyof InputState)[]) {
+			if (gpJust[key]) justPressed[key] = true;
+		}
+
+		return { held, justPressed };
+	}
 
 	/** Resize backing store to device pixels for crisp output. */
 	private resizeToDisplay() {

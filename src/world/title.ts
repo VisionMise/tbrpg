@@ -10,7 +10,7 @@
  *  - Options: placeholder for future settings
  *  - Quit: placeholder (not applicable in browsers)
  */
-import type { Scene } from "../types.js";
+import type { Scene, FrameInput } from "../types.js";
 import { MenuBase } from "../ui/menuBase.js";
 
 /**
@@ -25,8 +25,11 @@ class TitleMenu extends MenuBase {
       (window as any).engine?.setScene("saveLoad");
     }
     // Placeholders for future routes
-    // if (label === "Continue") { /* load save, then set scene */ }
     // if (label === "Options") { /* open options overlay */ }
+  }
+
+  protected onCancel(): void {
+    // On title screen, Cancel does nothing (nowhere to go back to)
   }
 }
 
@@ -36,7 +39,6 @@ class TitleMenu extends MenuBase {
  */
 class TitleScene implements Scene {
   private menu: TitleMenu | null = null;
-  private onKey: ((e: KeyboardEvent) => void) | null = null;
 
   init(): void {
     const hasSave = !!localStorage.getItem("tbrpg.save");
@@ -47,15 +49,11 @@ class TitleScene implements Scene {
       "Quit",
     ];
     this.menu = new TitleMenu(items);
-
-    this.onKey = (e: KeyboardEvent) => {
-      this.menu?.handleKey(e);
-    };
-    window.addEventListener("keydown", this.onKey);
   }
 
-  update(_dt: number): void {
-    // No time-based logic needed for a static title menu yet
+  update(_dt: number, input: FrameInput): void {
+    // Pass input to the menu for navigation
+    this.menu?.handleInput(input);
   }
 
   render(ctx: CanvasRenderingContext2D): void {
@@ -76,10 +74,6 @@ class TitleScene implements Scene {
   }
 
   destroy(): void {
-    if (this.onKey) {
-      window.removeEventListener("keydown", this.onKey);
-      this.onKey = null;
-    }
     this.menu = null;
   }
 }

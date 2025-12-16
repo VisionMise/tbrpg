@@ -3,9 +3,9 @@
  * --------------------------------------
  * Presents a simple list of save slots (single slot for now).
  * Loads from localStorage key `tbrpg.save` and resumes into the saved scene.
- * Escape returns to the Title scene.
+ * Cancel action returns to the Title scene.
  */
-import type { Scene, SaveState } from "../types.js";
+import type { Scene, SaveState, FrameInput } from "../types.js";
 import { MenuBase } from "../ui/menuBase.js";
 
 /** LocalStorage key for the single save slot. */
@@ -32,29 +32,26 @@ class SaveLoadMenu extends MenuBase {
       (window as any).engine?.setScene("title");
     }
   }
+
+  protected onCancel(): void {
+    // Return to title screen on cancel
+    (window as any).engine?.setScene("title");
+  }
 }
 
 class SaveLoadScene implements Scene {
   private menu: SaveLoadMenu | null = null;
-  private onKey: ((e: KeyboardEvent) => void) | null = null;
 
   init(): void {
     const save = readSave();
     const label = save ? `Load (saved ${save.savedAtISO})` : "No save found (Back)";
     this.menu = new SaveLoadMenu([label]);
-
-    this.onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        (window as any).engine?.setScene("title");
-        e.preventDefault();
-        return;
-      }
-      this.menu?.handleKey(e);
-    };
-    window.addEventListener("keydown", this.onKey);
   }
 
-  update(_dt: number): void { /* no-op */ }
+  update(_dt: number, input: FrameInput): void {
+    // Pass input to the menu for navigation
+    this.menu?.handleInput(input);
+  }
 
   render(ctx: CanvasRenderingContext2D): void {
     ctx.fillStyle = "#0b0e1a";
@@ -68,10 +65,6 @@ class SaveLoadScene implements Scene {
   }
 
   destroy(): void {
-    if (this.onKey) {
-      window.removeEventListener("keydown", this.onKey);
-      this.onKey = null;
-    }
     this.menu = null;
   }
 }
