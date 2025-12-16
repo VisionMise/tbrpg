@@ -1,4 +1,6 @@
 import { Scene } from "./types.js";
+// Single entry point: import scenes here so they are bundled by tsc output and executed
+import "./world/overworld.js";
 
 class tbrEngine {
 	private canvas: HTMLCanvasElement | null = null;
@@ -104,3 +106,11 @@ export const engine = new tbrEngine();
 
 // Expose engine for vanilla HTML bootstrapping
 (window as any).engine = engine;
+
+// Single entry bootstrapping: initialize and start default scene when DOM is ready
+document.addEventListener("DOMContentLoaded", () => {
+	const canvas = document.getElementById("game") as HTMLCanvasElement | null;
+	if (!canvas) return;
+	engine.init(canvas, 320, 180);
+	engine.start("overworld");
+});

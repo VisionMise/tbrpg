@@ -27,7 +27,7 @@ A 16-bit retro RPG (Final Fantasy style) built in vanilla TypeScript → JavaScr
   - `sound/`: `effects.ts`, `music.ts` via Web Audio API.
   - `world/`: Scenes like `overworld.ts`, `battle.ts`, plus menus.
 - `web/`: Browser host.
-  - `index.html`: Creates canvas, loads `./app/*.js`, boots engine.
+  - `index.html`: Creates canvas and loads a single module entry `./app/tbr-engine.js`.
   - `style.css`: Fullscreen canvas and basic theme.
   - `game.json`: Version + config (e.g., start scene, difficulty).
 
@@ -69,12 +69,9 @@ A 16-bit retro RPG (Final Fantasy style) built in vanilla TypeScript → JavaScr
 - Versioning: update `web/game.json#version` and add an entry in `CHANGELOG.md`.
 - Branching: `feat/*`, `fix/*`, `chore/*` etc; one PR per logical change.
 
-## Example: Engine Usage in HTML
-- `web/index.html` loads `./app/tbr-engine.js` and a scene (e.g., `./app/world/overworld.js`) and runs:
-  ```js
-  const canvas = document.getElementById('game');
-  engine.init(canvas, 320, 180);
-  engine.start('overworld');
-  ```
+## Entry Point Model
+- Single module entry: only include `./app/tbr-engine.js` in `index.html`.
+- Import and register all scenes inside `tbr-engine.ts` (e.g., `import "./world/overworld.js"`).
+- Perform bootstrapping (canvas lookup, `engine.init`, `engine.start`) inside `tbr-engine.ts` on `DOMContentLoaded`.
 
 If any part is unclear, open an issue or PR with questions and we’ll refine this doc.
