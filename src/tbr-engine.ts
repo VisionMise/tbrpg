@@ -1,5 +1,106 @@
-class tbrEngine {
+import { Scene } from "./types.js";
 
+class tbrEngine {
+	private canvas: HTMLCanvasElement | null = null;
+	private ctx: CanvasRenderingContext2D | null = null;
+	private lastTime = 0;
+	private scenes = new Map<string, Scene>();
+	private currentSceneName: string | null = null;
+	private running = false;
+
+	private virtualWidth = 320;
+	private virtualHeight = 180;
+
+	init(canvas: HTMLCanvasElement, virtualWidth = 320, virtualHeight = 180) {
+		this.canvas = canvas;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) throw new Error("Canvas 2D context not available");
+		this.ctx = ctx;
+		this.setVirtualResolution(virtualWidth, virtualHeight);
+		this.resizeToDisplay();
+		window.addEventListener("resize", () => this.resizeToDisplay());
+		// Pixel-perfect output
+		this.ctx.imageSmoothingEnabled = false;
+	}
+
+	setVirtualResolution(w: number, h: number) {
+		this.virtualWidth = w;
+		this.virtualHeight = h;
+	}
+
+	register(name: string, scene: Scene) {
+		this.scenes.set(name, scene);
+	}
+
+	setScene(name: string) {
+		if (this.currentSceneName) {
+			this.scenes.get(this.currentSceneName)?.destroy?.();
+		}
+		if (!this.scenes.has(name)) throw new Error(`Scene not found: ${name}`);
+		this.currentSceneName = name;
+		this.scenes.get(name)!.init();
+	}
+
+	start(initialScene: string) {
+		if (!this.ctx) throw new Error("Engine not initialized. Call init(canvas) first.");
+		this.setScene(initialScene);
+		this.running = true;
+		this.lastTime = performance.now();
+		requestAnimationFrame(this.tick);
+	}
+
+	private tick = (time: number) => {
+		if (!this.running || !this.ctx) return;
+		const dt = (time - this.lastTime) / 1000;
+		this.lastTime = time;
+
+		const scene = this.currentSceneName ? this.scenes.get(this.currentSceneName) : null;
+		if (scene) {
+			// Clear and set up pixel-perfect scaling
+			this.clearWithVirtualScale();
+			scene.update(dt);
+			this.ctx.save();
+			const { scale, offsetX, offsetY } = this.computeScale();
+			this.ctx.translate(offsetX, offsetY);
+			this.ctx.scale(scale, scale);
+			scene.render(this.ctx);
+			this.ctx.restore();
+		}
+		requestAnimationFrame(this.tick);
+	};
+
+	private resizeToDisplay() {
+		if (!this.canvas || !this.ctx) return;
+		const dpr = window.devicePixelRatio || 1;
+		const displayWidth = Math.floor(window.innerWidth * dpr);
+		const displayHeight = Math.floor(window.innerHeight * dpr);
+		if (this.canvas.width !== displayWidth || this.canvas.height !== displayHeight) {
+			this.canvas.width = displayWidth;
+			this.canvas.height = displayHeight;
+		}
+		// Ensure smoothing is off
+		this.ctx.imageSmoothingEnabled = false;
+	}
+
+	private computeScale() {
+		if (!this.canvas) return { scale: 1, offsetX: 0, offsetY: 0 };
+		const scale = Math.max(1, Math.floor(Math.min(
+			this.canvas.width / this.virtualWidth,
+			this.canvas.height / this.virtualHeight
+		)));
+		const offsetX = Math.floor((this.canvas.width - this.virtualWidth * scale) / 2);
+		const offsetY = Math.floor((this.canvas.height - this.virtualHeight * scale) / 2);
+		return { scale, offsetX, offsetY };
+	}
+
+	private clearWithVirtualScale() {
+		if (!this.ctx || !this.canvas) return;
+		this.ctx.fillStyle = "#0b0e1a";
+		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+	}
 }
 
 export const engine = new tbrEngine();
+
+// Expose engine for vanilla HTML bootstrapping
+(window as any).engine = engine;
