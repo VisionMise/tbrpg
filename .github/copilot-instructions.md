@@ -38,6 +38,7 @@ A 16-bit retro RPG (Final Fantasy style) built in vanilla TypeScript → JavaScr
   - Expose `init/update/render/destroy` and accept inputs via normalized `Action`.
   - Use a simple model: `items: MenuItem[]`, `selectedIndex`, `onConfirm(item)`.
   - Rendering: fixed-width pixel font with `fillText()`, highlight selected row with a solid rect.
+  - Recommended OOP: extend a reusable `MenuBase` rather than duplicating list logic.
 - Title Scene:
   - Options: Start, Continue (if save exists), Options, Quit (if applicable).
   - On Confirm(Start): transition to `overworld`.
@@ -52,6 +53,20 @@ A 16-bit retro RPG (Final Fantasy style) built in vanilla TypeScript → JavaScr
 - Input normalized to `Action`: Up, Down, Left, Right, Confirm, Cancel, Menu.
 - Pixel perfect: `ctx.imageSmoothingEnabled = false`; virtual size 320×180; integer scale to fit HD/UHD.
 - Draw order: background → entities → UI.
+
+## Code Style & Comments
+- Comment aggressively in TypeScript: file headers (purpose), class JSDoc, method JSDoc (params/returns), and inline rationale where logic is non-obvious.
+- Favor readability: consistent spacing, small methods, descriptive names; keep modules focused and short.
+- JS output may strip comments using `tsconfig` (set `removeComments: true`); TS sources must remain richly commented.
+- Keep comments accurate during refactors; remove outdated notes immediately.
+
+## OOP & Base Classes
+- Prefer clear base classes; avoid ad-hoc class proliferation.
+- Base classes:
+  - `base/baseGameObject.ts`: shared transform/state with `update(dt)` and `draw(ctx)`; extend for player, enemies, NPCs.
+  - Menu base (recommended): abstract list-menu with `items`, `selectedIndex`, `handleAction(action)`, `render(ctx)`, `onConfirm(item)`.
+- Scenes can be classes implementing `Scene` or plain objects; keep a consistent approach per feature.
+- Share cross-cutting logic via small helpers under `rendering/`, `controls/`, and `sound/`.
 
 ## Build & Run
 - Compile:
