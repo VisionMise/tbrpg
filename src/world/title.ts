@@ -13,6 +13,9 @@
 import type { Scene } from "../types.js";
 import { MenuBase } from "../ui/menuBase.js";
 
+/**
+ * Concrete menu for the Title scene.
+ */
 class TitleMenu extends MenuBase {
   protected onConfirm(label: string): void {
     if (label === "Start") {
@@ -24,14 +27,15 @@ class TitleMenu extends MenuBase {
   }
 }
 
-export const title: Scene = {
-  /** Title menu instance. */
-  _menu: null as TitleMenu | null,
+/**
+ * Class-based implementation of the Title Scene to avoid extra fields
+ * leaking on the exported object literal. Implements the `Scene` interface.
+ */
+class TitleScene implements Scene {
+  private menu: TitleMenu | null = null;
+  private onKey: ((e: KeyboardEvent) => void) | null = null;
 
-  /** Key handler bound to this scene lifecycle. */
-  _onKey: null as ((e: KeyboardEvent) => void) | null,
-
-  init() {
+  init(): void {
     const hasSave = !!localStorage.getItem("tbrpg.save");
     const items = [
       "Start",
@@ -39,19 +43,19 @@ export const title: Scene = {
       "Options",
       "Quit",
     ];
-    this._menu = new TitleMenu(items);
+    this.menu = new TitleMenu(items);
 
-    this._onKey = (e: KeyboardEvent) => {
-      this._menu?.handleKey(e);
+    this.onKey = (e: KeyboardEvent) => {
+      this.menu?.handleKey(e);
     };
-    window.addEventListener("keydown", this._onKey);
-  },
+    window.addEventListener("keydown", this.onKey);
+  }
 
-  update(_dt: number) {
+  update(_dt: number): void {
     // No time-based logic needed for a static title menu yet
-  },
+  }
 
-  render(ctx: CanvasRenderingContext2D) {
+  render(ctx: CanvasRenderingContext2D): void {
     // Background
     ctx.fillStyle = "#0b0e1a";
     ctx.fillRect(0, 0, 320, 180);
@@ -65,17 +69,20 @@ export const title: Scene = {
     ctx.fillText("A 16-bit RPG", 12, 52);
 
     // Menu panel
-    this._menu?.render(ctx, 12, 70, 150, 96);
-  },
-
-  destroy() {
-    if (this._onKey) {
-      window.removeEventListener("keydown", this._onKey);
-      this._onKey = null;
-    }
-    this._menu = null;
+    this.menu?.render(ctx, 12, 70, 150, 96);
   }
-};
+
+  destroy(): void {
+    if (this.onKey) {
+      window.removeEventListener("keydown", this.onKey);
+      this.onKey = null;
+    }
+    this.menu = null;
+  }
+}
+
+// Export a single instance typed as `Scene`
+export const title: Scene = new TitleScene();
 
 // Self-register with the engine if present on window
 if (typeof window !== "undefined" && (window as any).engine) {
