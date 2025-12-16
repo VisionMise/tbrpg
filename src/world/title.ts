@@ -21,6 +21,9 @@ class TitleMenu extends MenuBase {
     if (label === "Start") {
       (window as any).engine?.setScene("overworld");
     }
+    if (label.startsWith("Continue")) {
+      (window as any).engine?.setScene("saveLoad");
+    }
     // Placeholders for future routes
     // if (label === "Continue") { /* load save, then set scene */ }
     // if (label === "Options") { /* open options overlay */ }

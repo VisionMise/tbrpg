@@ -1,10 +1,19 @@
+/**
+ * Engine Singleton
+ * --------------------------------------
+ * Owns the main loop, scene registry, and pixel-perfect scaling for Canvas 2D.
+ * This file is the single module entry point imported by index.html.
+ */
 import { Scene } from "./types.js";
 // Single entry point: import scenes here so they are included in the build
 import "./world/overworld.js";
 import "./world/title.js";
+import "./world/saveLoad.js";
 
 class tbrEngine {
+	/** Canvas element used for rendering (device-pixel sized). */
 	private canvas: HTMLCanvasElement | null = null;
+	/** 2D context retrieved from the canvas. */
 	private ctx: CanvasRenderingContext2D | null = null;
 	private lastTime = 0;
 	private scenes = new Map<string, Scene>();
@@ -14,6 +23,7 @@ class tbrEngine {
 	private virtualWidth = 320;
 	private virtualHeight = 180;
 
+	/** Initialize the engine with a canvas and virtual resolution. */
 	init(canvas: HTMLCanvasElement, virtualWidth = 320, virtualHeight = 180) {
 		this.canvas = canvas;
 		const ctx = canvas.getContext("2d");
@@ -26,15 +36,18 @@ class tbrEngine {
 		this.ctx.imageSmoothingEnabled = false;
 	}
 
+	/** Set the virtual resolution used for integer scaling. */
 	setVirtualResolution(w: number, h: number) {
 		this.virtualWidth = w;
 		this.virtualHeight = h;
 	}
 
+	/** Register a scene under a string key. */
 	register(name: string, scene: Scene) {
 		this.scenes.set(name, scene);
 	}
 
+	/** Transition to an already-registered scene by name. */
 	setScene(name: string) {
 		if (this.currentSceneName) {
 			this.scenes.get(this.currentSceneName)?.destroy?.();
@@ -44,6 +57,7 @@ class tbrEngine {
 		this.scenes.get(name)!.init();
 	}
 
+	/** Start the main loop from the given scene name. */
 	start(initialScene: string) {
 		if (!this.ctx) throw new Error("Engine not initialized. Call init(canvas) first.");
 		this.setScene(initialScene);
@@ -52,6 +66,7 @@ class tbrEngine {
 		requestAnimationFrame(this.tick);
 	}
 
+	/** Per-frame callback scheduled by requestAnimationFrame. */
 	private tick = (time: number) => {
 		if (!this.running || !this.ctx) return;
 		const dt = (time - this.lastTime) / 1000;
@@ -72,6 +87,7 @@ class tbrEngine {
 		requestAnimationFrame(this.tick);
 	};
 
+	/** Resize backing store to device pixels for crisp output. */
 	private resizeToDisplay() {
 		if (!this.canvas || !this.ctx) return;
 		const dpr = window.devicePixelRatio || 1;
@@ -85,6 +101,7 @@ class tbrEngine {
 		this.ctx.imageSmoothingEnabled = false;
 	}
 
+	/** Compute integer scale and letterbox offsets for virtual resolution. */
 	private computeScale() {
 		if (!this.canvas) return { scale: 1, offsetX: 0, offsetY: 0 };
 		const scale = Math.max(1, Math.floor(Math.min(
@@ -96,6 +113,7 @@ class tbrEngine {
 		return { scale, offsetX, offsetY };
 	}
 
+	/** Clear the canvas with the global background color. */
 	private clearWithVirtualScale() {
 		if (!this.ctx || !this.canvas) return;
 		this.ctx.fillStyle = "#0b0e1a";
