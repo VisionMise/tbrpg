@@ -92,13 +92,16 @@
 
 ---
 
-## Milestone 6: World & NPCs (v0.6.0)
+## Milestone 6: World & NPCs (v0.6.0) ✅ COMPLETE
 **Goal:** Explorable world with interactive characters
 
 ### Tasks
-- [ ] 6.1 Create MapData JSON format for tile-based maps
-- [ ] 6.2 Implement map loading and rendering
-- [ ] 6.3 Create NPC class with dialog triggers
+- [x] 6.1 Create MapData JSON format for tile-based maps
+- [x] 6.2 Implement map loading and rendering
+- [x] 6.3 Create NPC class with dialog triggers
+- [x] 6.4 Implement DialogMenu for conversations
+- [x] 6.5 Add map transitions (doors, area exits)
+- [x] 6.6 Create MapManager for map state
 - [ ] 6.4 Implement DialogMenu for conversations
 - [ ] 6.5 Add map transitions (doors, area exits)
 - [ ] 6.6 Implement random encounter system

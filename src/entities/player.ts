@@ -10,18 +10,11 @@
  *  - Smooth interpolation between tiles
  *  - Can't move while already moving to a tile
  */
-import { BaseGameObject, Vec2 } from "../base/baseGameObject.js";
+import { BaseGameObject, Vec2, Direction } from "../base/baseGameObject.js";
 import { Action, FrameInput } from "../types.js";
 
-/**
- * Cardinal direction for facing and animation.
- */
-export enum Direction {
-	Down = 0,
-	Left = 1,
-	Right = 2,
-	Up = 3,
-}
+// Re-export Direction for backwards compatibility
+export { Direction };
 
 /**
  * Callback signature for collision checking.

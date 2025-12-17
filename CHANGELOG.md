@@ -1,3 +1,15 @@
+## [0.6.0] - 2025-12-16 (Milestone 6: World & NPCs)
+### Added
+- **Map Data Format**: `world/map/mapData.ts` with JSON-serializable map structures.
+- **Map Manager**: `world/mapManager.ts` for map loading, NPCs, exits, and transitions.
+- **NPC System**: `entities/npc.ts` with movement patterns (static, random, patrol).
+- **Dialog System**: `ui/dialog.ts` with typewriter effect, multi-page support.
+- **Built-in Maps**: Starter town and overworld maps with exits and NPC spawns.
+- **Direction Enum**: Moved to baseGameObject.ts for sharing across entities.
+
+### Changed
+- Direction enum now shared between Player and NPC via baseGameObject.
+
 ## [0.5.0] - 2025-12-16 (Milestone 5: RPG Stats & Inventory)
 ### Added
 - **Character Stats System**: `rpg/stats.ts` with BaseStats, DerivedStats, character classes, level scaling.

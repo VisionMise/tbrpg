@@ -34,6 +34,16 @@ export interface AABB {
 }
 
 /**
+ * Cardinal direction for facing and animation.
+ */
+export enum Direction {
+	Down = 0,
+	Left = 1,
+	Right = 2,
+	Up = 3,
+}
+
+/**
  * Abstract base class for game entities.
  * Implements `GameObject` interface with sensible defaults.
  */

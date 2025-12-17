@@ -1,2 +1,3 @@
 web/app/*.js
 web/app/*/*.js
+web/app/*/*/*.js
