@@ -62,100 +62,58 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 - [x] Dialog system with typewriter effect
 - [x] Dialog choices and callbacks
 
+### ✅ Milestone 7 — Factories & Equipment Sets (v0.7.0)
+**Status: COMPLETE**
+- [x] ItemFactory with template-based generation (weapons, armor, consumables)
+- [x] Material system (Bronze→Adamantite, Cloth→Enchanted, Oak→Crystal)
+- [x] EquipmentSetFactory with class-based presets and tier progression
+- [x] Set bonuses when wearing complete equipment
+- [x] CharacterFactory with auto-equipment and character templates
+- [x] JSON data files for items, materials, characters
+
+### ✅ Milestone 8 — Merchants & Economy (v0.8.0)
+**Status: COMPLETE**
+- [x] Shop data in `web/data/shops.json`
+- [x] Merchant system with buy/sell pricing and markups
+- [x] Shop scene with buy/sell menus and gold display
+- [x] Multiple shop types (general, weapon, armor, inn)
+- [x] Data loader integration for shop data
+
+### ✅ Milestone 9 — Skills & Abilities (v0.9.0)
+**Status: COMPLETE**
+- [x] Skill system with types (Physical, Magic, Healing, Support, Debuff)
+- [x] Skill targeting (SingleEnemy, AllEnemies, SingleAlly, AllAllies, Self)
+- [x] Elements (Fire, Ice, Lightning, Earth, Wind, Water, Light, Dark)
+- [x] Status effects (Poison, Burn, Freeze, Paralyze, Sleep, etc.)
+- [x] Damage formulas for physical/magic/healing
+- [x] Skills JSON data with 30+ class-specific skills
+- [x] Skill learning functions and battle integration
+
 ---
 
 ## Upcoming Milestones
 
-### 🔲 Milestone 7 — Factories & Equipment Sets (v0.7.0)
-**Status: NOT STARTED**
-**Goal:** Implement factory patterns for cleaner item/character creation and equipment presets.
-
-#### Tasks
-- [ ] **7.1 ItemFactory Implementation**
-  - Create `src/rpg/factories/itemFactory.ts`
-  - Template-based item generation (weapon, armor, consumable)
-  - Material + base type combinations (e.g., "Iron Sword", "Steel Helmet")
-  - Rarity scaling with automatic stat adjustments
-  - Reduce item definition boilerplate by ~50%
-
-- [ ] **7.2 EquipmentSetFactory**
-  - Create `src/rpg/factories/equipmentSetFactory.ts`
-  - Class-based starter equipment presets
-  - Tiered equipment sets (starter, mid-game, end-game)
-  - Set bonuses when wearing complete sets
-
-- [ ] **7.3 CharacterFactory Enhancement**
-  - Extend existing CharacterFactory in `src/rpg/stats.ts`
-  - Add `equipmentSetId` parameter for auto-equipping
-  - Streamline party initialization in title scene
-
-- [ ] **7.4 Item Registry Refactor**
-  - Migrate hardcoded items to factory-generated templates
-  - Keep special/unique items as manual definitions
-  - Add item lookup by ID and category
-
-**Deliverables:**
-- Factory classes for items, equipment sets, characters
-- Reduced code duplication in item definitions
-- Equipment set system with class presets
-- Updated title scene using factories
-
----
-
-### 🔲 Milestone 8 — Merchants & Economy (v0.8.0)
-**Status: NOT STARTED**
-**Goal:** Implement shop system and basic economy.
-
-#### Tasks
-- [ ] **8.1 Merchant NPC Type**
-  - Extend NPC class with merchant flag
-  - Shop inventory with buy/sell prices
-  - Price modifiers (markup for buying, markdown for selling)
-
-- [ ] **8.2 Shop Menu Scene**
-  - Create `src/world/shop.ts`
-  - Buy/Sell/Exit menu structure
-  - Item list with prices and quantities
-  - Gold display and transaction confirmation
-
-- [ ] **8.3 Economy Balancing**
-  - Monster gold drops by area/difficulty
-  - Item pricing tiers
-  - Equipment upgrade path costs
-
-- [ ] **8.4 Shop Integration**
-  - Add merchant NPCs to town maps
-  - Different shop types (weapons, armor, items, general)
-  - Shop inventory refresh mechanics (optional)
-
-**Deliverables:**
-- Functional buy/sell system
-- Multiple shop types with different inventories
-- Balanced economy for progression
-
----
-
-### 🔲 Milestone 9 — Save System Enhancement (v0.9.0)
+### 🔲 Milestone 10 — Save System Enhancement (v0.10.0)
 **Status: NOT STARTED**
 **Goal:** Robust save/load with multiple slots and data validation.
 
 #### Tasks
-- [ ] **9.1 Save Data Structure**
+- [ ] **10.1 Save Data Structure**
   - Define comprehensive save schema
   - Include: party, inventory, gold, map state, flags, playtime
   - Version field for migration support
 
-- [ ] **9.2 Multiple Save Slots**
+- [ ] **10.2 Multiple Save Slots**
   - Support 3 save slots
   - Slot preview (party leader, level, playtime, location)
   - Slot selection UI
 
-- [ ] **9.3 Save Points**
+- [ ] **10.3 Save Points**
   - Save point objects in maps (crystals, inns)
   - Optional auto-save on map transitions
   - Save confirmation dialog
 
-- [ ] **9.4 Data Integrity**
+- [ ] **10.4 Data Integrity**
   - JSON validation on load
   - Corruption recovery (backup slot)
   - Version migration for future updates
@@ -167,7 +125,7 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 
 ---
 
-### 🔲 Milestone 10 — Scene Backgrounds & Visual Polish (v0.10.0)
+### 🔲 Milestone 11 — Scene Backgrounds & Visual Polish (v0.11.0)
 **Status: NOT STARTED**
 **Goal:** Implement biome-based backgrounds and visual enhancements.
 
@@ -216,17 +174,12 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
   - Enemy skills and special attacks
   - Boss enemies with unique mechanics
 
-- [ ] **11.2 Skill System Expansion**
-  - Class-specific skill trees
-  - Skill learning by level
-  - MP costs and cooldowns
-
-- [ ] **11.3 Map Content**
+- [ ] **11.2 Map Content**
   - Starting village with NPCs
   - First dungeon with puzzles
   - World map with 3-4 areas
 
-- [ ] **11.4 Balance Pass**
+- [ ] **11.3 Balance Pass**
   - XP curve adjustments
   - Damage formula tuning
   - Gold economy balancing
@@ -234,7 +187,6 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 
 **Deliverables:**
 - Rich enemy bestiary
-- Expanded skill system
 - Playable content loop (village → dungeon → boss)
 
 ---
@@ -313,10 +265,10 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 | 0.4.0 | Battle System Core | ✅ Complete |
 | 0.5.0 | RPG Stats & Inventory | ✅ Complete |
 | 0.6.0 | World & NPCs | ✅ Complete |
-| 0.7.0 | Factories & Equipment Sets | 🔲 Planned |
-| 0.8.0 | Merchants & Economy | 🔲 Planned |
-| 0.9.0 | Save System Enhancement | 🔲 Planned |
-| 0.10.0 | Scene Backgrounds & Visual Polish | 🔲 Planned |
+| 0.7.0 | Factories & Equipment Sets | ✅ Complete |
+| 0.8.0 | Merchants & Economy | ✅ Complete |
+| 0.9.0 | Skills & Abilities | ✅ Complete |
+| 0.10.0 | Save System Enhancement | 🔲 Planned |
 | 0.11.0 | Content & Balance | 🔲 Planned |
 | 1.0.0 | MVP Release | 🔲 Planned |
 
