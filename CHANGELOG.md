@@ -1,3 +1,26 @@
+## [0.10.0] - 2025-12-16 (Milestone 10: Save System Enhancement)
+### Added
+- **Save Manager**: `rpg/saveManager.ts` with comprehensive save system.
+  - `SaveData` schema with version, party, inventory, gold, position, playtime, flags.
+  - `SaveManager` class with save/load/delete operations.
+  - Data validation on load with structure checks.
+  - Version field for future migration support.
+  - Backup system before overwriting saves.
+- **Multiple Save Slots**: Support for 3 save slots.
+  - `SaveSlotPreview` with leader name, level, location, playtime.
+  - Preview panel showing slot details.
+  - Slot selection UI with Back option.
+- **Save/Load Scene Enhancement**: Complete rewrite of `world/saveLoad.ts`.
+  - Mode selection (Save or Load) via `setSaveLoadMode()`.
+  - Confirmation dialog for overwriting existing saves.
+  - Message display for success/error feedback.
+  - Empty slot handling with appropriate messages.
+- **Helper Functions**: `formatPlaytime()`, `formatSaveDate()`, character conversion utilities.
+
+### Changed
+- Save/Load scene now supports both saving and loading modes.
+- Slot previews show party leader info, level, location, and playtime.
+
 ## [0.9.0] - 2025-12-16 (Milestone 9: Skills & Abilities)
 ### Added
 - **Skill System**: `rpg/skills.ts` with comprehensive skill mechanics.

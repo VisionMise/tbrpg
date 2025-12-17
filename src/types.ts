@@ -62,3 +62,6 @@ export interface SaveState {
 	/** ISO timestamp for display in menus. */
 	savedAtISO: string;
 }
+
+// Note: The comprehensive SaveData interface is in rpg/saveManager.ts
+// This legacy SaveState is kept for backward compatibility.
