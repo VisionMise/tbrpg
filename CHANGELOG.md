@@ -1,3 +1,19 @@
+## [0.5.0] - 2025-12-16 (Milestone 5: RPG Stats & Inventory)
+### Added
+- **Character Stats System**: `rpg/stats.ts` with BaseStats, DerivedStats, character classes, level scaling.
+- **Item System**: `rpg/items.ts` with weapons, armor, consumables, rarity system, item registry.
+- **Inventory System**: `rpg/inventory.ts` with capacity, stacking, gold management.
+- **Party Manager**: `rpg/party.ts` with party tracking, equipment operations, XP distribution.
+- **Game Menu**: `world/gameMenu.ts` with Items, Equipment, Status sub-screens.
+- **Leveling System**: XP thresholds, stat growth per level, level-up with stat gains.
+- **Default Items**: Potions, weapons, armor, accessories pre-registered.
+- **Character Classes**: Fighter, Mage, Thief, Cleric, Ranger, Paladin with unique growth rates.
+
+### Changed
+- Title scene now initializes party and starter items on "Start".
+- Overworld menu button opens game menu instead of title.
+- Engine imports RPG systems for initialization.
+
 ## [0.4.0] - 2025-12-16 (Milestone 4: Battle System Core)
 ### Added
 - **Battle Types**: `battle/battleTypes.ts` with CombatStats, CombatEntity, Skill, BattleAction, StatusEffect interfaces.

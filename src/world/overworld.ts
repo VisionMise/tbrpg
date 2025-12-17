@@ -94,19 +94,14 @@ export const overworld: Scene = {
 			}
 		}
 
-		// Menu button returns to title (temporary for testing)
+		// Menu button opens game menu
 		if (input.justPressed[Action.Menu]) {
-			(window as any).engine?.setScene("title");
+			(window as any).engine?.setScene("gameMenu");
 		}
 
-		// Cancel also returns to title
+		// Cancel opens game menu too (alternate access)
 		if (input.justPressed[Action.Cancel]) {
-			(window as any).engine?.setScene("title");
-		}
-
-		// Debug: Press B to force a battle (for testing)
-		if (input.justPressed[Action.Confirm]) {
-			triggerBattle();
+			(window as any).engine?.setScene("gameMenu");
 		}
 	},
 

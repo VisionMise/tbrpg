@@ -12,6 +12,8 @@
  */
 import type { Scene, FrameInput } from "../types.js";
 import { MenuBase } from "../ui/menuBase.js";
+import { initializeDefaultParty } from "../rpg/party.js";
+import { giveStarterItems, playerInventory } from "../rpg/inventory.js";
 
 /**
  * Concrete menu for the Title scene.
@@ -19,6 +21,9 @@ import { MenuBase } from "../ui/menuBase.js";
 class TitleMenu extends MenuBase {
   protected onConfirm(label: string): void {
     if (label === "Start") {
+      // Initialize new game
+      initializeDefaultParty();
+      giveStarterItems();
       (window as any).engine?.setScene("overworld");
     }
     if (label.startsWith("Continue")) {

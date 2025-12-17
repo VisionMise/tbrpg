@@ -14,6 +14,10 @@ import "./world/overworld.js";
 import "./world/title.js";
 import "./world/saveLoad.js";
 import "./world/battle.js";
+import "./world/gameMenu.js";
+// RPG systems - import to initialize
+import { initializeDefaultParty } from "./rpg/party.js";
+import { giveStarterItems } from "./rpg/inventory.js";
 
 class tbrEngine {
 	/** Canvas element used for rendering (device-pixel sized). */

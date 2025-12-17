@@ -64,30 +64,31 @@
 
 ---
 
-## Milestone 4: Battle System Core (v0.4.0)
+## Milestone 4: Battle System Core (v0.4.0) ✅ COMPLETE
 **Goal:** Turn-based combat with basic mechanics
 
 ### Tasks
-- [ ] 4.1 Design combat data types (CombatEntity, BattleState, Skill, etc.)
-- [ ] 4.2 Implement BattleScene with state machine (start → select → execute → end)
-- [ ] 4.3 Create BattleMenu (Attack, Skills, Items, Defend, Flee)
-- [ ] 4.4 Implement basic damage formula (ATK vs DEF)
-- [ ] 4.5 Add enemy AI (random action selection)
-- [ ] 4.6 Victory/defeat conditions and transitions
+- [x] 4.1 Design combat data types (CombatEntity, BattleState, Skill, etc.)
+- [x] 4.2 Implement BattleScene with state machine (start → select → execute → end)
+- [x] 4.3 Create BattleMenu (Attack, Skills, Items, Defend, Flee)
+- [x] 4.4 Implement basic damage formula (ATK vs DEF)
+- [x] 4.5 Add enemy AI (random action selection)
+- [x] 4.6 Victory/defeat conditions and transitions
+- [x] 4.7 Random encounters in overworld
 
 ---
 
-## Milestone 5: RPG Stats & Inventory (v0.5.0)
+## Milestone 5: RPG Stats & Inventory (v0.5.0) ✅ COMPLETE
 **Goal:** Character progression and item management
 
 ### Tasks
-- [ ] 5.1 Define CharacterStats (HP, MP, STR, DEF, AGI, etc.)
-- [ ] 5.2 Create Item/Equipment data structures
-- [ ] 5.3 Implement Inventory system with capacity
-- [ ] 5.4 Create InventoryMenu scene/overlay
-- [ ] 5.5 Create EquipmentMenu scene/overlay
-- [ ] 5.6 Create StatsMenu scene/overlay
-- [ ] 5.7 Implement leveling and XP gain
+- [x] 5.1 Define CharacterStats (HP, MP, STR, DEF, AGI, etc.)
+- [x] 5.2 Create Item/Equipment data structures
+- [x] 5.3 Implement Inventory system with capacity
+- [x] 5.4 Create InventoryMenu scene/overlay
+- [x] 5.5 Create EquipmentMenu scene/overlay
+- [x] 5.6 Create StatsMenu scene/overlay
+- [x] 5.7 Implement leveling and XP gain
 
 ---
 
