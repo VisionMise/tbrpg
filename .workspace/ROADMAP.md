@@ -89,80 +89,18 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 - [x] Skills JSON data with 30+ class-specific skills
 - [x] Skill learning functions and battle integration
 
+### ✅ Milestone 10 — Save System Enhancement (v0.10.0)
+**Status: COMPLETE**
+- [x] SaveData schema with version, party, inventory, gold, position, playtime, flags
+- [x] SaveManager class with save/load/delete/backup operations
+- [x] Support for 3 save slots with previews
+- [x] Data validation on load with structure checks
+- [x] Save/Load scene with mode selection and confirmation dialogs
+- [x] Backup system before overwriting saves
+
 ---
 
 ## Upcoming Milestones
-
-### 🔲 Milestone 10 — Save System Enhancement (v0.10.0)
-**Status: NOT STARTED**
-**Goal:** Robust save/load with multiple slots and data validation.
-
-#### Tasks
-- [ ] **10.1 Save Data Structure**
-  - Define comprehensive save schema
-  - Include: party, inventory, gold, map state, flags, playtime
-  - Version field for migration support
-
-- [ ] **10.2 Multiple Save Slots**
-  - Support 3 save slots
-  - Slot preview (party leader, level, playtime, location)
-  - Slot selection UI
-
-- [ ] **10.3 Save Points**
-  - Save point objects in maps (crystals, inns)
-  - Optional auto-save on map transitions
-  - Save confirmation dialog
-
-- [ ] **10.4 Data Integrity**
-  - JSON validation on load
-  - Corruption recovery (backup slot)
-  - Version migration for future updates
-
-**Deliverables:**
-- 3-slot save system with previews
-- Save points in world
-- Data validation and migration support
-
----
-
-### 🔲 Milestone 11 — Scene Backgrounds & Visual Polish (v0.11.0)
-**Status: NOT STARTED**
-**Goal:** Implement biome-based backgrounds and visual enhancements.
-
-#### Tasks
-- [ ] **10.1 BackgroundManager**
-  - Create `src/rendering/backgroundManager.ts`
-  - Asset loading and caching
-  - Background switching with transitions
-  - Memory management for large images
-
-- [ ] **10.2 Biome System**
-  - Define biome types: grassland, forest, cave, town, water, castle
-  - Biome-to-background mapping
-  - Map metadata for biome assignment
-
-- [ ] **10.3 Parallax Support**
-  - Multi-layer backgrounds (sky, far, near)
-  - Scroll rates based on player movement
-  - Optional weather overlays
-
-- [ ] **10.4 Battle Backgrounds**
-  - Biome-specific battle backgrounds
-  - Transition effects (fade, swipe)
-  - Boss battle special backgrounds
-
-- [ ] **10.5 Asset Pipeline**
-  - Background asset specifications (320×180 base)
-  - AI generation prompts for pixel art (ComfyUI/Stable Diffusion)
-  - Asset organization in `web/assets/backgrounds/`
-
-**Deliverables:**
-- Dynamic background system
-- 6+ biome backgrounds
-- Parallax scrolling
-- Battle background integration
-
----
 
 ### 🔲 Milestone 11 — Content & Balance (v0.11.0)
 **Status: NOT STARTED**
@@ -268,7 +206,7 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 | 0.7.0 | Factories & Equipment Sets | ✅ Complete |
 | 0.8.0 | Merchants & Economy | ✅ Complete |
 | 0.9.0 | Skills & Abilities | ✅ Complete |
-| 0.10.0 | Save System Enhancement | 🔲 Planned |
+| 0.10.0 | Save System Enhancement | ✅ Complete |
 | 0.11.0 | Content & Balance | 🔲 Planned |
 | 1.0.0 | MVP Release | 🔲 Planned |
 
