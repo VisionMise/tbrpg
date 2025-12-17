@@ -13,6 +13,7 @@ import { sfx } from "./sound/effects.js";
 import "./world/overworld.js";
 import "./world/title.js";
 import "./world/saveLoad.js";
+import "./world/battle.js";
 
 class tbrEngine {
 	/** Canvas element used for rendering (device-pixel sized). */

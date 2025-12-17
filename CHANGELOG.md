@@ -1,3 +1,17 @@
+## [0.4.0] - 2025-12-16 (Milestone 4: Battle System Core)
+### Added
+- **Battle Types**: `battle/battleTypes.ts` with CombatStats, CombatEntity, Skill, BattleAction, StatusEffect interfaces.
+- **Battle Logic**: `battle/battleLogic.ts` with damage calculation, turn order, action execution, status effects.
+- **Battle Menu**: `battle/battleMenu.ts` with multi-level menu system (Attack/Skills/Defend/Flee → Target selection).
+- **Battle Scene**: `world/battle.ts` implementing full turn-based combat state machine.
+- **Enemy AI**: Basic decision tree - heal when low HP, random attacks, occasional skill use.
+- **Random Encounters**: Overworld triggers battles on grass tiles with increasing encounter chance per step.
+- **Default Skills**: Fire (damage), Heal (restore HP), Poison (DoT status), Shield (defense buff).
+
+### Changed
+- Overworld now tracks player tile changes and triggers encounters.
+- Engine imports battle scene for registration.
+
 ## [0.0.1] - 2025-12-16
 ### Added
 - Single-module entry bootstrapping inside `tbr-engine.ts`.

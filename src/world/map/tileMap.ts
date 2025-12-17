@@ -158,6 +158,16 @@ export class TileMap {
 	}
 
 	/**
+	 * Get the tile type at a specific position (from base layer).
+	 * @param tileX Tile X coordinate.
+	 * @param tileY Tile Y coordinate.
+	 * @returns TileType at the position.
+	 */
+	getTileAt(tileX: number, tileY: number): TileType {
+		return this.getTile(0, tileX, tileY) as TileType;
+	}
+
+	/**
 	 * Get world pixel bounds of the map.
 	 */
 	getBounds(): AABB {

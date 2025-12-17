@@ -3,12 +3,12 @@
  * --------------------------------------
  * The main exploration scene where the player navigates the game world.
  * Features tile-based map rendering, player movement with collision,
- * and a camera that follows the player.
+ * a camera that follows the player, and random encounter battles.
  */
 import type { Scene, FrameInput } from "../types.js";
 import { Action } from "../types.js";
 import { Player } from "../entities/player.js";
-import { TileMap, createTestMap } from "./map/tileMap.js";
+import { TileMap, createTestMap, TileType } from "./map/tileMap.js";
 import { Camera } from "../rendering/camera.js";
 
 /** Virtual screen dimensions. */
@@ -16,11 +16,23 @@ const SCREEN_WIDTH = 320;
 const SCREEN_HEIGHT = 180;
 
 /**
+ * Random encounter configuration.
+ * Chance increases with each step, resets after battle.
+ */
+const ENCOUNTER_BASE_CHANCE = 0.02; // 2% base chance per step
+const ENCOUNTER_MAX_CHANCE = 0.15; // 15% max chance
+const ENCOUNTER_STEP_INCREMENT = 0.01; // +1% per step
+
+/**
  * Overworld scene state (encapsulated in closure).
  */
 let player: Player | null = null;
 let tileMap: TileMap | null = null;
 let camera: Camera | null = null;
+let lastTileX = 0;
+let lastTileY = 0;
+let encounterChance = ENCOUNTER_BASE_CHANCE;
+let stepsSinceLastBattle = 0;
 
 export const overworld: Scene = {
 	init() {
@@ -45,16 +57,42 @@ export const overworld: Scene = {
 
 		// Have camera follow player
 		camera.follow(player);
+
+		// Initialize position tracking for encounters
+		lastTileX = player.getTileX();
+		lastTileY = player.getTileY();
+		encounterChance = ENCOUNTER_BASE_CHANCE;
+		stepsSinceLastBattle = 0;
 	},
 
 	update(dt: number, input: FrameInput) {
-		if (!player || !camera) return;
+		if (!player || !camera || !tileMap) return;
 
 		// Handle player input and movement
 		player.handleInput(dt, input);
 
 		// Update camera to follow player
 		camera.update(dt);
+
+		// Check for step (tile change) to trigger encounter check
+		const currentTileX = player.getTileX();
+		const currentTileY = player.getTileY();
+		if (currentTileX !== lastTileX || currentTileY !== lastTileY) {
+			lastTileX = currentTileX;
+			lastTileY = currentTileY;
+
+			// Only check encounters on grass tiles (encounters are less likely elsewhere)
+			const tileType = tileMap.getTileAt(currentTileX, currentTileY);
+			if (tileType === TileType.Grass) {
+				stepsSinceLastBattle++;
+
+				// Check for random encounter
+				if (checkRandomEncounter()) {
+					triggerBattle();
+					return;
+				}
+			}
+		}
 
 		// Menu button returns to title (temporary for testing)
 		if (input.justPressed[Action.Menu]) {
@@ -64,6 +102,11 @@ export const overworld: Scene = {
 		// Cancel also returns to title
 		if (input.justPressed[Action.Cancel]) {
 			(window as any).engine?.setScene("title");
+		}
+
+		// Debug: Press B to force a battle (for testing)
+		if (input.justPressed[Action.Confirm]) {
+			triggerBattle();
 		}
 	},
 
@@ -96,6 +139,33 @@ export const overworld: Scene = {
 		camera = null;
 	}
 };
+
+/**
+ * Check if a random encounter should occur.
+ * Chance increases with each step taken since last battle.
+ */
+function checkRandomEncounter(): boolean {
+	const roll = Math.random();
+	const success = roll < encounterChance;
+
+	// Increase encounter chance for next step
+	encounterChance = Math.min(ENCOUNTER_MAX_CHANCE, encounterChance + ENCOUNTER_STEP_INCREMENT);
+
+	return success;
+}
+
+/**
+ * Trigger a battle encounter.
+ * Resets encounter chance and transitions to battle scene.
+ */
+function triggerBattle(): void {
+	// Reset encounter tracking
+	encounterChance = ENCOUNTER_BASE_CHANCE;
+	stepsSinceLastBattle = 0;
+
+	// Transition to battle scene
+	(window as any).engine?.setScene("battle");
+}
 
 /**
  * Render the heads-up display overlay.

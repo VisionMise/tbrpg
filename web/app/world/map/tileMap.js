@@ -115,6 +115,15 @@ export class TileMap {
         return this.collision[tileY * this.width + tileX] === 1;
     }
     /**
+     * Get the tile type at a specific position (from base layer).
+     * @param tileX Tile X coordinate.
+     * @param tileY Tile Y coordinate.
+     * @returns TileType at the position.
+     */
+    getTileAt(tileX, tileY) {
+        return this.getTile(0, tileX, tileY);
+    }
+    /**
      * Get world pixel bounds of the map.
      */
     getBounds() {
