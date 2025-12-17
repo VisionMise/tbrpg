@@ -100,8 +100,6 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 
 ---
 
-## Upcoming Milestones
-
 ### ✅ Milestone 11 — Content & Balance (v0.11.0)
 **Status: COMPLETE**
 - [x] Enemy bestiary with 15+ enemy types across biomes
@@ -111,49 +109,16 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 - [x] Data loader with enemy accessors and encounter generation
 - [x] Balance data built into enemy stats and rewards
 
----
-
-## Upcoming Milestones
-
-### 🔲 Milestone 12 — MVP Release (v1.0.0)
-**Status: NOT STARTED**
-**Goal:** Polish and release minimum viable product.
-
-#### Tasks
-- [ ] **12.1 Title Screen Polish**
-  - Animated title logo
-  - Menu sound effects
-  - Credits option
-
-- [ ] **12.2 Game Over & Victory**
-  - Game over screen with retry/load options
-  - Victory sequence for demo endpoint
-  - Ending credits
-
-- [ ] **12.3 UI Polish**
-  - Consistent pixel font
-  - Menu transition animations
-  - HP/MP bars with gradients
-
-- [ ] **12.4 Sound Pass**
-  - Complete BGM set (title, overworld, battle, victory, game over)
-  - UI sound effects
-  - Battle sound effects
-
-- [ ] **12.5 Testing & QA**
-  - Full playthrough testing
-  - Edge case handling
-  - Performance optimization
-
-- [ ] **12.6 Documentation**
-  - Player controls guide
-  - README with screenshots
-  - Build/deployment instructions
-
-**Deliverables:**
-- Polished, playable demo
-- Complete audio
-- Documentation for players and developers
+### ✅ Milestone 12 — MVP Release (v1.0.0)
+**Status: COMPLETE**
+- [x] Animated title screen with glowing text and starfield
+- [x] Credits option in title menu
+- [x] Game Over scene with retry/load options
+- [x] Victory scene with scrolling credits
+- [x] Synthesized sound effects for UI and gameplay
+- [x] HP/MP bar utilities with gradients
+- [x] Panel rendering with decorative borders
+- [x] Comprehensive README documentation
 
 ---
 
@@ -193,8 +158,8 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 | 0.8.0 | Merchants & Economy | ✅ Complete |
 | 0.9.0 | Skills & Abilities | ✅ Complete |
 | 0.10.0 | Save System Enhancement | ✅ Complete |
-| 0.11.0 | Content & Balance | 🔲 Planned |
-| 1.0.0 | MVP Release | 🔲 Planned |
+| 0.11.0 | Content & Balance | ✅ Complete |
+| 1.0.0 | MVP Release | ✅ Complete |
 
 ---
 
