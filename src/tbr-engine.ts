@@ -9,13 +9,13 @@ import { keyboardMouse } from "./controls/keyboardmouse.js";
 import { gamepad } from "./controls/gamepad.js";
 import { music } from "./sound/music.js";
 import { sfx } from "./sound/effects.js";
-// Single entry point: import scenes here so they are included in the build
-import "./world/overworld.js";
-import "./world/title.js";
-import "./world/saveLoad.js";
-import "./world/battle.js";
-import "./world/gameMenu.js";
-import "./world/shop.js";
+// Import scenes for explicit registration
+import { overworld } from "./world/overworld.js";
+import { title } from "./world/title.js";
+import { saveLoad } from "./world/saveLoad.js";
+import { battle } from "./world/battle.js";
+import { gameMenu } from "./world/gameMenu.js";
+import { shop } from "./world/shop.js";
 // RPG systems - import to initialize
 import { initializeDefaultParty } from "./rpg/party.js";
 import { giveStarterItems } from "./rpg/inventory.js";
@@ -211,6 +211,14 @@ class tbrEngine {
 }
 
 export const engine = new tbrEngine();
+
+// Register all scenes explicitly (after engine is created)
+engine.register("title", title);
+engine.register("overworld", overworld);
+engine.register("saveLoad", saveLoad);
+engine.register("battle", battle);
+engine.register("gameMenu", gameMenu);
+engine.register("shop", shop);
 
 // Expose engine for vanilla HTML bootstrapping
 (window as any).engine = engine;
