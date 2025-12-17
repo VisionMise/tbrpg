@@ -101,11 +101,14 @@ export class EquipmentSetFactoryJSON {
 			items[EquipSlot.OffHand] = offhand.id;
 		}
 
-		// Head - circlets use magic materials, caps/helms use appropriate materials
+		// Head - circlets use magic materials, helms use metal, caps use fabric
 		let headMat = armorMat;
 		if (config.head === "circlet") {
 			// Circlets use magic materials (oak, ash, yew, crystal)
 			headMat = tierMaterials.magic;
+		} else if (config.head === "helm") {
+			// Helms always use metal materials
+			headMat = tierMaterials.metal;
 		}
 		const head = ItemFactoryJSON.createArmor(config.head, headMat);
 		this.ensureItemRegistered(head);
