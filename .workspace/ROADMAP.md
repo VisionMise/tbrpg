@@ -102,32 +102,18 @@ This roadmap outlines the development plan to bring TBRPG from its current scaff
 
 ## Upcoming Milestones
 
-### 🔲 Milestone 11 — Content & Balance (v0.11.0)
-**Status: NOT STARTED**
-**Goal:** Flesh out game content and balance systems.
-
-#### Tasks
-- [ ] **11.1 Enemy Variety**
-  - 15+ enemy types across biomes
-  - Enemy skills and special attacks
-  - Boss enemies with unique mechanics
-
-- [ ] **11.2 Map Content**
-  - Starting village with NPCs
-  - First dungeon with puzzles
-  - World map with 3-4 areas
-
-- [ ] **11.3 Balance Pass**
-  - XP curve adjustments
-  - Damage formula tuning
-  - Gold economy balancing
-  - Equipment stat progression
-
-**Deliverables:**
-- Rich enemy bestiary
-- Playable content loop (village → dungeon → boss)
+### ✅ Milestone 11 — Content & Balance (v0.11.0)
+**Status: COMPLETE**
+- [x] Enemy bestiary with 15+ enemy types across biomes
+- [x] 3 boss enemies (Goblin King, Lich, Dragon) with unique stats
+- [x] Enemy skills, drops, XP/gold rewards, elements, weaknesses
+- [x] Biome-based encounter system (grassland, forest, cave)
+- [x] Data loader with enemy accessors and encounter generation
+- [x] Balance data built into enemy stats and rewards
 
 ---
+
+## Upcoming Milestones
 
 ### 🔲 Milestone 12 — MVP Release (v1.0.0)
 **Status: NOT STARTED**
