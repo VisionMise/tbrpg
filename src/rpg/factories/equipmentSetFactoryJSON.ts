@@ -93,22 +93,19 @@ export class EquipmentSetFactoryJSON {
 		this.ensureItemRegistered(weapon);
 		items[EquipSlot.Weapon] = weapon.id;
 
-		// Off-hand
+		// Off-hand (shields always use metal material)
 		if (config.offhand) {
-			const offhand = ItemFactoryJSON.createArmor(config.offhand, armorMat);
+			const offhandMat = tierMaterials.metal; // Shields use metal
+			const offhand = ItemFactoryJSON.createArmor(config.offhand, offhandMat);
 			this.ensureItemRegistered(offhand);
 			items[EquipSlot.OffHand] = offhand.id;
 		}
 
-		// Head - use circlet with magic materials for mages, else use metal/fabric
+		// Head - circlets use magic materials, caps/helms use appropriate materials
 		let headMat = armorMat;
 		if (config.head === "circlet") {
-			// Circlets use silver/mithril/crystal - map from tier
-			headMat = tier === "starter" || tier === "basic"
-				? "silver"
-				: tier === "legendary"
-					? "crystal"
-					: "mithril";
+			// Circlets use magic materials (oak, ash, yew, crystal)
+			headMat = tierMaterials.magic;
 		}
 		const head = ItemFactoryJSON.createArmor(config.head, headMat);
 		this.ensureItemRegistered(head);

@@ -213,7 +213,7 @@
       "slot": "body",
       "baseStats": { "def": 5, "agi": 2 },
       "basePrice": 120,
-      "compatibleMaterials": ["leather", "silk"]
+      "compatibleMaterials": ["cloth", "leather", "silk", "enchanted"]
     },
     {
       "id": "robe",
@@ -223,7 +223,7 @@
       "slot": "body",
       "baseStats": { "def": 3, "mnd": 5, "int": 2 },
       "basePrice": 100,
-      "compatibleMaterials": ["cloth", "silk", "enchanted"]
+      "compatibleMaterials": ["cloth", "leather", "silk", "enchanted"]
     },
     {
       "id": "helm",
@@ -243,7 +243,7 @@
       "slot": "head",
       "baseStats": { "def": 2, "agi": 1 },
       "basePrice": 50,
-      "compatibleMaterials": ["cloth", "leather", "silk"]
+      "compatibleMaterials": ["cloth", "leather", "silk", "enchanted"]
     },
     {
       "id": "circlet",
@@ -253,7 +253,7 @@
       "slot": "head",
       "baseStats": { "def": 1, "int": 3, "mnd": 2 },
       "basePrice": 80,
-      "compatibleMaterials": ["silver", "mithril", "crystal"]
+      "compatibleMaterials": ["oak", "ash", "yew", "silver", "mithril", "crystal"]
     },
     {
       "id": "shield",
