@@ -18,6 +18,8 @@ import "./world/gameMenu.js";
 // RPG systems - import to initialize
 import { initializeDefaultParty } from "./rpg/party.js";
 import { giveStarterItems } from "./rpg/inventory.js";
+// Factory system - import to make available
+import "./rpg/factories/index.js";
 
 class tbrEngine {
 	/** Canvas element used for rendering (device-pixel sized). */

@@ -12,8 +12,9 @@
  */
 import type { Scene, FrameInput } from "../types.js";
 import { MenuBase } from "../ui/menuBase.js";
-import { initializeDefaultParty } from "../rpg/party.js";
-import { giveStarterItems, playerInventory } from "../rpg/inventory.js";
+import { clearParty, addToParty } from "../rpg/party.js";
+import { giveStarterItems } from "../rpg/inventory.js";
+import { CharacterFactory } from "../rpg/factories/characterFactory.js";
 
 /**
  * Concrete menu for the Title scene.
@@ -21,8 +22,10 @@ import { giveStarterItems, playerInventory } from "../rpg/inventory.js";
 class TitleMenu extends MenuBase {
   protected onConfirm(label: string): void {
     if (label === "Start") {
-      // Initialize new game
-      initializeDefaultParty();
+      // Initialize new game using CharacterFactory
+      clearParty();
+      const starterParty = CharacterFactory.createStarterParty();
+      starterParty.forEach(char => addToParty(char));
       giveStarterItems();
       (window as any).engine?.setScene("overworld");
     }

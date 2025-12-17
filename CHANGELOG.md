@@ -1,3 +1,22 @@
+## [0.7.0] - 2025-12-16 (Milestone 7: Factories & Equipment Sets)
+### Added
+- **Item Factory**: `rpg/factories/itemFactory.ts` with template-based item generation.
+- **Material System**: Bronze through Adamantite metals, Cloth through Enchanted fabrics, Oak through Crystal magical materials.
+- **Weapon Templates**: Sword, Greatsword, Dagger, Axe, Spear, Staff, Rod, Bow, Mace with compatible materials.
+- **Armor Templates**: Plate Armor, Chain Mail, Vest, Robe, Helm, Cap, Circlet, Shield, Buckler.
+- **Consumable Templates**: Potions, Ethers, status cures, Phoenix items at multiple tiers.
+- **Equipment Set Factory**: `rpg/factories/equipmentSetFactory.ts` with class-based equipment presets.
+- **Equipment Tiers**: Starter, Basic, Intermediate, Advanced, Elite, Legendary progression.
+- **Set Bonuses**: Class-specific stat bonuses when wearing complete equipment sets.
+- **Character Factory**: `rpg/factories/characterFactory.ts` with auto-equipment and templates.
+- **Character Templates**: Hero, Mira, Thane, Elena, Finn, Roland predefined party members.
+- **Starter Party**: `CharacterFactory.createStarterParty()` for quick game initialization.
+
+### Changed
+- Title scene now uses CharacterFactory for party initialization.
+- `registerItem` function exported for factory usage.
+- Equipment stats now scale with material quality and rarity.
+
 ## [0.6.0] - 2025-12-16 (Milestone 6: World & NPCs)
 ### Added
 - **Map Data Format**: `world/map/mapData.ts` with JSON-serializable map structures.

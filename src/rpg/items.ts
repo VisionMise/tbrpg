@@ -180,8 +180,9 @@ export const ITEMS: Record<string, Item> = {};
 
 /**
  * Register an item in the database.
+ * Exported for use by factory classes.
  */
-function registerItem<T extends Item>(item: T): T {
+export function registerItem<T extends Item>(item: T): T {
 	ITEMS[item.id] = item;
 	return item;
 }
