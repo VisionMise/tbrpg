@@ -1,0 +1,490 @@
+{
+	"version": 1,
+	"enemies": [
+		{
+			"id": "slime",
+			"name": "Slime",
+			"description": "A weak gelatinous creature.",
+			"level": 1,
+			"baseStats": {
+				"hp": 25,
+				"mp": 0,
+				"str": 6,
+				"def": 4,
+				"int": 2,
+				"mnd": 4,
+				"agi": 3,
+				"lck": 5
+			},
+			"skills": ["attack"],
+			"drops": [
+				{ "itemId": "potion", "chance": 30 },
+				{ "itemId": "slime_gel", "chance": 50 }
+			],
+			"xpReward": 10,
+			"goldReward": 5,
+			"element": "none",
+			"biome": "grassland"
+		},
+		{
+			"id": "goblin",
+			"name": "Goblin",
+			"description": "A small but cunning creature.",
+			"level": 2,
+			"baseStats": {
+				"hp": 35,
+				"mp": 5,
+				"str": 9,
+				"def": 6,
+				"int": 4,
+				"mnd": 5,
+				"agi": 8,
+				"lck": 6
+			},
+			"skills": ["attack", "steal"],
+			"drops": [
+				{ "itemId": "potion", "chance": 25 },
+				{ "itemId": "antidote", "chance": 15 }
+			],
+			"xpReward": 18,
+			"goldReward": 12,
+			"element": "none",
+			"biome": "grassland"
+		},
+		{
+			"id": "wolf",
+			"name": "Wolf",
+			"description": "A fierce wild predator.",
+			"level": 3,
+			"baseStats": {
+				"hp": 45,
+				"mp": 0,
+				"str": 12,
+				"def": 7,
+				"int": 3,
+				"mnd": 5,
+				"agi": 12,
+				"lck": 7
+			},
+			"skills": ["attack", "power_strike"],
+			"drops": [
+				{ "itemId": "potion", "chance": 20 },
+				{ "itemId": "wolf_pelt", "chance": 40 }
+			],
+			"xpReward": 28,
+			"goldReward": 18,
+			"element": "none",
+			"biome": "forest"
+		},
+		{
+			"id": "bat",
+			"name": "Bat",
+			"description": "A nocturnal flying creature.",
+			"level": 2,
+			"baseStats": {
+				"hp": 20,
+				"mp": 10,
+				"str": 5,
+				"def": 3,
+				"int": 6,
+				"mnd": 6,
+				"agi": 14,
+				"lck": 8
+			},
+			"skills": ["attack", "screech"],
+			"drops": [
+				{ "itemId": "bat_wing", "chance": 45 }
+			],
+			"xpReward": 15,
+			"goldReward": 8,
+			"element": "dark",
+			"biome": "cave"
+		},
+		{
+			"id": "skeleton",
+			"name": "Skeleton",
+			"description": "An undead warrior risen from the grave.",
+			"level": 4,
+			"baseStats": {
+				"hp": 50,
+				"mp": 0,
+				"str": 14,
+				"def": 10,
+				"int": 2,
+				"mnd": 3,
+				"agi": 6,
+				"lck": 4
+			},
+			"skills": ["attack", "power_strike"],
+			"drops": [
+				{ "itemId": "bone", "chance": 60 },
+				{ "itemId": "potion", "chance": 15 }
+			],
+			"xpReward": 35,
+			"goldReward": 25,
+			"element": "dark",
+			"weakness": "light",
+			"biome": "cave"
+		},
+		{
+			"id": "fire_elemental",
+			"name": "Fire Elemental",
+			"description": "A being of pure flame.",
+			"level": 5,
+			"baseStats": {
+				"hp": 55,
+				"mp": 30,
+				"str": 8,
+				"def": 6,
+				"int": 16,
+				"mnd": 10,
+				"agi": 10,
+				"lck": 6
+			},
+			"skills": ["fire", "fira"],
+			"drops": [
+				{ "itemId": "fire_crystal", "chance": 25 },
+				{ "itemId": "ether", "chance": 20 }
+			],
+			"xpReward": 50,
+			"goldReward": 35,
+			"element": "fire",
+			"weakness": "ice",
+			"biome": "cave"
+		},
+		{
+			"id": "ice_elemental",
+			"name": "Ice Elemental",
+			"description": "A being of frozen water.",
+			"level": 5,
+			"baseStats": {
+				"hp": 55,
+				"mp": 30,
+				"str": 8,
+				"def": 8,
+				"int": 15,
+				"mnd": 12,
+				"agi": 8,
+				"lck": 6
+			},
+			"skills": ["blizzard", "blizzara"],
+			"drops": [
+				{ "itemId": "ice_crystal", "chance": 25 },
+				{ "itemId": "ether", "chance": 20 }
+			],
+			"xpReward": 50,
+			"goldReward": 35,
+			"element": "ice",
+			"weakness": "fire",
+			"biome": "cave"
+		},
+		{
+			"id": "giant_spider",
+			"name": "Giant Spider",
+			"description": "A massive arachnid with venomous fangs.",
+			"level": 4,
+			"baseStats": {
+				"hp": 60,
+				"mp": 15,
+				"str": 13,
+				"def": 8,
+				"int": 5,
+				"mnd": 6,
+				"agi": 11,
+				"lck": 7
+			},
+			"skills": ["attack", "poison_bite"],
+			"drops": [
+				{ "itemId": "spider_silk", "chance": 45 },
+				{ "itemId": "antidote", "chance": 30 }
+			],
+			"xpReward": 40,
+			"goldReward": 28,
+			"element": "none",
+			"biome": "forest"
+		},
+		{
+			"id": "orc",
+			"name": "Orc",
+			"description": "A brutish humanoid warrior.",
+			"level": 6,
+			"baseStats": {
+				"hp": 80,
+				"mp": 0,
+				"str": 18,
+				"def": 12,
+				"int": 4,
+				"mnd": 6,
+				"agi": 7,
+				"lck": 5
+			},
+			"skills": ["attack", "power_strike", "whirlwind"],
+			"drops": [
+				{ "itemId": "hi_potion", "chance": 20 },
+				{ "itemId": "orc_fang", "chance": 35 }
+			],
+			"xpReward": 65,
+			"goldReward": 45,
+			"element": "none",
+			"biome": "forest"
+		},
+		{
+			"id": "ghost",
+			"name": "Ghost",
+			"description": "A restless spirit from beyond.",
+			"level": 5,
+			"baseStats": {
+				"hp": 40,
+				"mp": 40,
+				"str": 4,
+				"def": 4,
+				"int": 14,
+				"mnd": 14,
+				"agi": 12,
+				"lck": 10
+			},
+			"skills": ["drain", "silence"],
+			"drops": [
+				{ "itemId": "ether", "chance": 25 },
+				{ "itemId": "echo_herbs", "chance": 20 }
+			],
+			"xpReward": 55,
+			"goldReward": 30,
+			"element": "dark",
+			"weakness": "light",
+			"biome": "cave"
+		},
+		{
+			"id": "harpy",
+			"name": "Harpy",
+			"description": "A winged beast with a piercing cry.",
+			"level": 6,
+			"baseStats": {
+				"hp": 65,
+				"mp": 20,
+				"str": 14,
+				"def": 8,
+				"int": 10,
+				"mnd": 10,
+				"agi": 16,
+				"lck": 9
+			},
+			"skills": ["attack", "wind_slash", "screech"],
+			"drops": [
+				{ "itemId": "harpy_feather", "chance": 40 },
+				{ "itemId": "potion", "chance": 15 }
+			],
+			"xpReward": 60,
+			"goldReward": 40,
+			"element": "wind",
+			"biome": "forest"
+		},
+		{
+			"id": "golem",
+			"name": "Golem",
+			"description": "A construct of animated stone.",
+			"level": 7,
+			"baseStats": {
+				"hp": 120,
+				"mp": 0,
+				"str": 20,
+				"def": 22,
+				"int": 2,
+				"mnd": 8,
+				"agi": 3,
+				"lck": 4
+			},
+			"skills": ["attack", "power_strike", "earthquake"],
+			"drops": [
+				{ "itemId": "earth_crystal", "chance": 30 },
+				{ "itemId": "hi_potion", "chance": 20 }
+			],
+			"xpReward": 85,
+			"goldReward": 60,
+			"element": "earth",
+			"weakness": "wind",
+			"biome": "cave"
+		},
+		{
+			"id": "dark_knight",
+			"name": "Dark Knight",
+			"description": "A fallen warrior consumed by darkness.",
+			"level": 8,
+			"baseStats": {
+				"hp": 100,
+				"mp": 30,
+				"str": 22,
+				"def": 18,
+				"int": 12,
+				"mnd": 10,
+				"agi": 10,
+				"lck": 6
+			},
+			"skills": ["attack", "power_strike", "dark_slash", "drain"],
+			"drops": [
+				{ "itemId": "dark_crystal", "chance": 20 },
+				{ "itemId": "hi_potion", "chance": 25 }
+			],
+			"xpReward": 100,
+			"goldReward": 80,
+			"element": "dark",
+			"weakness": "light",
+			"biome": "cave"
+		},
+		{
+			"id": "wyvern",
+			"name": "Wyvern",
+			"description": "A lesser dragon with deadly claws.",
+			"level": 9,
+			"baseStats": {
+				"hp": 130,
+				"mp": 25,
+				"str": 24,
+				"def": 16,
+				"int": 14,
+				"mnd": 12,
+				"agi": 14,
+				"lck": 8
+			},
+			"skills": ["attack", "fire_breath", "wind_slash"],
+			"drops": [
+				{ "itemId": "dragon_scale", "chance": 25 },
+				{ "itemId": "hi_potion", "chance": 20 }
+			],
+			"xpReward": 130,
+			"goldReward": 100,
+			"element": "fire",
+			"weakness": "ice",
+			"biome": "forest"
+		},
+		{
+			"id": "mimic",
+			"name": "Mimic",
+			"description": "A monster disguised as a treasure chest.",
+			"level": 7,
+			"baseStats": {
+				"hp": 90,
+				"mp": 20,
+				"str": 18,
+				"def": 15,
+				"int": 8,
+				"mnd": 8,
+				"agi": 6,
+				"lck": 12
+			},
+			"skills": ["attack", "devour", "confuse"],
+			"drops": [
+				{ "itemId": "hi_potion", "chance": 50 },
+				{ "itemId": "ether", "chance": 40 },
+				{ "itemId": "elixir", "chance": 5 }
+			],
+			"xpReward": 75,
+			"goldReward": 150,
+			"element": "none",
+			"biome": "cave"
+		}
+	],
+	"bosses": [
+		{
+			"id": "goblin_king",
+			"name": "Goblin King",
+			"description": "The ruthless leader of the goblin horde.",
+			"level": 5,
+			"baseStats": {
+				"hp": 200,
+				"mp": 30,
+				"str": 16,
+				"def": 12,
+				"int": 10,
+				"mnd": 10,
+				"agi": 10,
+				"lck": 10
+			},
+			"skills": ["attack", "power_strike", "rally_cry", "steal"],
+			"drops": [
+				{ "itemId": "goblin_crown", "chance": 100 },
+				{ "itemId": "hi_potion", "chance": 50 }
+			],
+			"xpReward": 200,
+			"goldReward": 300,
+			"element": "none",
+			"biome": "cave",
+			"isBoss": true
+		},
+		{
+			"id": "lich",
+			"name": "Lich",
+			"description": "An ancient undead sorcerer.",
+			"level": 10,
+			"baseStats": {
+				"hp": 350,
+				"mp": 150,
+				"str": 12,
+				"def": 14,
+				"int": 28,
+				"mnd": 20,
+				"agi": 12,
+				"lck": 8
+			},
+			"skills": ["firaga", "blizzaga", "thundaga", "drain", "death"],
+			"drops": [
+				{ "itemId": "lich_staff", "chance": 100 },
+				{ "itemId": "elixir", "chance": 30 }
+			],
+			"xpReward": 500,
+			"goldReward": 600,
+			"element": "dark",
+			"weakness": "light",
+			"biome": "cave",
+			"isBoss": true
+		},
+		{
+			"id": "dragon",
+			"name": "Dragon",
+			"description": "The ancient terror of the realm.",
+			"level": 15,
+			"baseStats": {
+				"hp": 800,
+				"mp": 100,
+				"str": 35,
+				"def": 30,
+				"int": 25,
+				"mnd": 25,
+				"agi": 18,
+				"lck": 15
+			},
+			"skills": ["attack", "fire_breath", "tail_sweep", "earthquake", "roar"],
+			"drops": [
+				{ "itemId": "dragon_heart", "chance": 100 },
+				{ "itemId": "dragon_scale", "chance": 100 },
+				{ "itemId": "elixir", "chance": 50 }
+			],
+			"xpReward": 1500,
+			"goldReward": 2000,
+			"element": "fire",
+			"weakness": "ice",
+			"biome": "cave",
+			"isBoss": true
+		}
+	],
+	"encounters": {
+		"grassland": {
+			"enemies": ["slime", "goblin"],
+			"rate": 8,
+			"minEnemies": 1,
+			"maxEnemies": 3
+		},
+		"forest": {
+			"enemies": ["wolf", "giant_spider", "orc", "harpy", "wyvern"],
+			"rate": 10,
+			"minEnemies": 1,
+			"maxEnemies": 3
+		},
+		"cave": {
+			"enemies": ["bat", "skeleton", "ghost", "fire_elemental", "ice_elemental", "golem", "dark_knight", "mimic"],
+			"rate": 12,
+			"minEnemies": 1,
+			"maxEnemies": 4
+		}
+	}
+}

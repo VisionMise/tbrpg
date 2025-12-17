@@ -192,6 +192,45 @@ export interface SkillsData {
 	skills: SkillData[];
 }
 
+/** Enemy drop data from JSON. */
+export interface EnemyDropData {
+	itemId: string;
+	chance: number;
+}
+
+/** Enemy definition from JSON. */
+export interface EnemyData {
+	id: string;
+	name: string;
+	description: string;
+	level: number;
+	baseStats: BaseStats;
+	skills: string[];
+	drops: EnemyDropData[];
+	xpReward: number;
+	goldReward: number;
+	element: string;
+	weakness?: string;
+	biome: string;
+	isBoss?: boolean;
+}
+
+/** Encounter definition from JSON. */
+export interface EncounterData {
+	enemies: string[];
+	rate: number;
+	minEnemies: number;
+	maxEnemies: number;
+}
+
+/** Enemies JSON file structure. */
+export interface EnemiesData {
+	version: number;
+	enemies: EnemyData[];
+	bosses: EnemyData[];
+	encounters: Record<string, EncounterData>;
+}
+
 // ============================================================
 // Data Loader
 // ============================================================
@@ -204,6 +243,7 @@ let materialsData: MaterialsData | null = null;
 let charactersData: CharactersData | null = null;
 let shopsData: ShopsData | null = null;
 let skillsData: SkillsData | null = null;
+let enemiesData: EnemiesData | null = null;
 
 /**
  * Base path for data files.
@@ -226,12 +266,13 @@ async function loadJson<T>(filename: string): Promise<T> {
  * Call this during game initialization before using any data.
  */
 export async function loadGameData(): Promise<void> {
-	const [items, materials, characters, shops, skills] = await Promise.all([
+	const [items, materials, characters, shops, skills, enemies] = await Promise.all([
 		loadJson<ItemsData>("items.json"),
 		loadJson<MaterialsData>("materials.json"),
 		loadJson<CharactersData>("characters.json"),
 		loadJson<ShopsData>("shops.json"),
 		loadJson<SkillsData>("skills.json"),
+		loadJson<EnemiesData>("enemies.json"),
 	]);
 
 	itemsData = items;
@@ -239,6 +280,7 @@ export async function loadGameData(): Promise<void> {
 	charactersData = characters;
 	shopsData = shops;
 	skillsData = skills;
+	enemiesData = enemies;
 
 	console.log("[DataLoader] Game data loaded successfully");
 }
@@ -247,7 +289,7 @@ export async function loadGameData(): Promise<void> {
  * Check if game data has been loaded.
  */
 export function isDataLoaded(): boolean {
-	return itemsData !== null && materialsData !== null && charactersData !== null && shopsData !== null && skillsData !== null;
+	return itemsData !== null && materialsData !== null && charactersData !== null && shopsData !== null && skillsData !== null && enemiesData !== null;
 }
 
 /**
@@ -413,4 +455,72 @@ export function getSkillsAtLevel(classId: string, level: number): SkillData[] {
  */
 export function getAllSkillIds(): string[] {
 	return getSkillsData().skills.map(s => s.id);
+}
+
+/**
+ * Get enemies data (throws if not loaded).
+ */
+export function getEnemiesData(): EnemiesData {
+	if (!enemiesData) throw new Error("Enemies data not loaded. Call loadGameData() first.");
+	return enemiesData;
+}
+
+/**
+ * Get an enemy by ID.
+ */
+export function getEnemyData(id: string): EnemyData | undefined {
+	const data = getEnemiesData();
+	return data.enemies.find(e => e.id === id) || data.bosses.find(e => e.id === id);
+}
+
+/**
+ * Get a boss by ID.
+ */
+export function getBossData(id: string): EnemyData | undefined {
+	return getEnemiesData().bosses.find(b => b.id === id);
+}
+
+/**
+ * Get all enemies for a specific biome.
+ */
+export function getEnemiesForBiome(biome: string): EnemyData[] {
+	return getEnemiesData().enemies.filter(e => e.biome === biome);
+}
+
+/**
+ * Get encounter data for a biome.
+ */
+export function getEncounterData(biome: string): EncounterData | undefined {
+	return getEnemiesData().encounters[biome];
+}
+
+/**
+ * Get all biome names that have encounters.
+ */
+export function getAllBiomes(): string[] {
+	return Object.keys(getEnemiesData().encounters);
+}
+
+/**
+ * Get random enemies for a biome encounter.
+ * @param biome The biome to get enemies for.
+ * @returns Array of enemy IDs for the encounter.
+ */
+export function generateEncounter(biome: string): string[] {
+	const encounter = getEncounterData(biome);
+	if (!encounter) return [];
+
+	const count = Math.floor(
+		Math.random() * (encounter.maxEnemies - encounter.minEnemies + 1)
+	) + encounter.minEnemies;
+
+	const result: string[] = [];
+	for (let i = 0; i < count; i++) {
+		const enemyId = encounter.enemies[
+			Math.floor(Math.random() * encounter.enemies.length)
+		];
+		result.push(enemyId);
+	}
+
+	return result;
 }

@@ -1,3 +1,27 @@
+## [0.11.0] - 2025-12-16 (Milestone 11: Content & Balance)
+### Added
+- **Enemy Bestiary**: `web/data/enemies.json` with comprehensive enemy data.
+  - 15 regular enemies: slime, goblin, wolf, bat, skeleton, fire/ice elementals, giant spider, orc, ghost, harpy, golem, dark knight, wyvern, mimic.
+  - 3 boss enemies: Goblin King, Lich, Dragon with unique stats and skills.
+  - Enemy attributes: level, base stats, skills, drops, XP/gold rewards, element, weakness.
+  - Biome assignments for encounter generation.
+- **Encounter System**: Biome-based encounter definitions.
+  - Grassland encounters: slime, goblin, wolf.
+  - Forest encounters: wolf, giant spider, goblin, harpy.
+  - Cave encounters: bat, skeleton, golem, ghost, orc.
+  - Spawn rates and enemy count ranges per biome.
+- **Enemy Data Loader**: Extended `rpg/dataLoader.ts` with enemy support.
+  - `EnemyData`, `EnemyDropData`, `EncounterData`, `EnemiesData` types.
+  - `getEnemyData()`, `getBossData()` for direct enemy lookup.
+  - `getEnemiesForBiome()` returns all enemies in a biome.
+  - `getEncounterData()` for biome encounter settings.
+  - `getAllBiomes()` lists available biomes.
+  - `generateEncounter()` creates random encounters by biome and level.
+
+### Changed
+- Data loader now loads enemies.json on initialization.
+- `isDataLoaded()` includes enemies data check.
+
 ## [0.10.0] - 2025-12-16 (Milestone 10: Save System Enhancement)
 ### Added
 - **Save Manager**: `rpg/saveManager.ts` with comprehensive save system.
