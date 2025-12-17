@@ -254,7 +254,7 @@ export const battle: Scene = {
 			case BattlePhase.Defeat:
 				messageQueue.push("Defeated...");
 				if (input.justPressed[Action.Confirm]) {
-					(window as any).engine?.setScene("title");
+					(window as any).engine?.setScene("gameOver");
 				}
 				break;
 

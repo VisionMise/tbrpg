@@ -316,3 +316,181 @@ class SFXManager {
 
 /** Singleton instance. */
 export const sfx = new SFXManager();
+
+/**
+ * Named sound effects mapping.
+ * Maps friendly names to synthesized or placeholder implementations.
+ */
+const SOUND_REGISTRY: Record<string, () => void> = {};
+
+/**
+ * Generate a simple beep sound using oscillator.
+ * Used as placeholder until real SFX assets are available.
+ */
+function generateBeep(
+  frequency: number,
+  duration: number,
+  type: OscillatorType = "square",
+  volume = 0.2
+): void {
+  if (!sfx.isInitialized()) return;
+  
+  try {
+    // Access the audio context through the sfx manager's internal state
+    // This is a workaround until we have real sound files
+    const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const oscillator = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    oscillator.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    gain.gain.value = volume;
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+    
+    oscillator.start(audioCtx.currentTime);
+    oscillator.stop(audioCtx.currentTime + duration);
+    
+    // Cleanup after sound ends
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+      audioCtx.close();
+    };
+  } catch (e) {
+    // Silently fail if audio not available
+  }
+}
+
+/**
+ * Register built-in synthesized sounds.
+ */
+function registerBuiltInSounds(): void {
+  // Menu navigation - short blip
+  SOUND_REGISTRY["menu_move"] = () => generateBeep(440, 0.05, "square", 0.15);
+  
+  // Menu selection - higher pitched confirm
+  SOUND_REGISTRY["menu_select"] = () => {
+    generateBeep(660, 0.08, "square", 0.2);
+    setTimeout(() => generateBeep(880, 0.08, "square", 0.2), 60);
+  };
+  
+  // Menu back/cancel - descending tone
+  SOUND_REGISTRY["menu_back"] = () => {
+    generateBeep(440, 0.08, "square", 0.15);
+    setTimeout(() => generateBeep(330, 0.08, "square", 0.15), 50);
+  };
+  
+  // Menu error/invalid action
+  SOUND_REGISTRY["menu_error"] = () => {
+    generateBeep(220, 0.1, "sawtooth", 0.15);
+    setTimeout(() => generateBeep(220, 0.1, "sawtooth", 0.15), 100);
+  };
+  
+  // Item pickup
+  SOUND_REGISTRY["item_pickup"] = () => {
+    generateBeep(523, 0.08, "square", 0.2);
+    setTimeout(() => generateBeep(659, 0.08, "square", 0.2), 50);
+    setTimeout(() => generateBeep(784, 0.1, "square", 0.2), 100);
+  };
+  
+  // Coin/gold sound
+  SOUND_REGISTRY["coin"] = () => generateBeep(1318, 0.1, "sine", 0.2);
+  
+  // Level up fanfare
+  SOUND_REGISTRY["level_up"] = () => {
+    const notes = [523, 659, 784, 1047];
+    notes.forEach((freq, i) => {
+      setTimeout(() => generateBeep(freq, 0.15, "square", 0.2), i * 100);
+    });
+  };
+  
+  // Battle hit
+  SOUND_REGISTRY["hit"] = () => generateBeep(150, 0.1, "sawtooth", 0.25);
+  
+  // Critical hit
+  SOUND_REGISTRY["critical"] = () => {
+    generateBeep(200, 0.08, "sawtooth", 0.3);
+    setTimeout(() => generateBeep(400, 0.12, "square", 0.25), 50);
+  };
+  
+  // Heal sound
+  SOUND_REGISTRY["heal"] = () => {
+    generateBeep(392, 0.1, "sine", 0.2);
+    setTimeout(() => generateBeep(523, 0.1, "sine", 0.2), 80);
+    setTimeout(() => generateBeep(659, 0.15, "sine", 0.2), 160);
+  };
+  
+  // Magic cast
+  SOUND_REGISTRY["magic"] = () => {
+    generateBeep(262, 0.15, "sine", 0.15);
+    generateBeep(330, 0.15, "sine", 0.15);
+  };
+  
+  // Victory jingle
+  SOUND_REGISTRY["victory"] = () => {
+    const notes = [523, 523, 523, 698, 659, 698, 784];
+    const durations = [0.1, 0.1, 0.1, 0.3, 0.15, 0.15, 0.4];
+    let time = 0;
+    notes.forEach((freq, i) => {
+      setTimeout(() => generateBeep(freq, durations[i], "square", 0.2), time);
+      time += durations[i] * 1000 + 20;
+    });
+  };
+  
+  // Game over
+  SOUND_REGISTRY["game_over"] = () => {
+    const notes = [392, 370, 349, 330];
+    notes.forEach((freq, i) => {
+      setTimeout(() => generateBeep(freq, 0.3, "triangle", 0.2), i * 250);
+    });
+  };
+  
+  // Save sound
+  SOUND_REGISTRY["save"] = () => {
+    generateBeep(523, 0.1, "sine", 0.2);
+    setTimeout(() => generateBeep(659, 0.15, "sine", 0.2), 100);
+  };
+  
+  // Load sound
+  SOUND_REGISTRY["load"] = () => {
+    generateBeep(659, 0.1, "sine", 0.2);
+    setTimeout(() => generateBeep(523, 0.15, "sine", 0.2), 100);
+  };
+}
+
+// Initialize built-in sounds
+registerBuiltInSounds();
+
+/**
+ * Play a named sound effect.
+ * Uses synthesized sounds as placeholders until real assets are available.
+ * @param name Name of the sound to play.
+ */
+export function playSound(name: string): void {
+  const soundFn = SOUND_REGISTRY[name];
+  if (soundFn) {
+    soundFn();
+  } else {
+    console.warn(`[SFX] Unknown sound: ${name}`);
+  }
+}
+
+/**
+ * Check if a named sound exists.
+ * @param name Name of the sound.
+ */
+export function hasSound(name: string): boolean {
+  return name in SOUND_REGISTRY;
+}
+
+/**
+ * Register a custom named sound.
+ * @param name Name for the sound.
+ * @param fn Function to execute when playing.
+ */
+export function registerSound(name: string, fn: () => void): void {
+  SOUND_REGISTRY[name] = fn;
+}

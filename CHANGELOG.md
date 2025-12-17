@@ -1,3 +1,40 @@
+## [1.0.0] - 2025-12-16 (MVP Release)
+### Added
+- **Title Screen Polish**: Enhanced title scene with animations and effects.
+  - Animated title text with glowing effect and floating animation.
+  - Twinkling starfield background.
+  - Decorative panel with corner accents.
+  - Credits screen with scrolling text.
+- **Game Over Scene**: New scene for party defeat.
+  - Dramatic fade-in effect.
+  - Animated "Game Over" text.
+  - Options to load save or return to title.
+- **Victory Scene**: New scene for game/demo completion.
+  - Victory fanfare and sparkle effects.
+  - Scrolling credits sequence.
+  - Options to continue or return to title.
+- **Sound Effects System**: Synthesized audio for UI and gameplay.
+  - Menu navigation sounds (move, select, back, error).
+  - Battle sounds (hit, critical, heal, magic).
+  - Game state sounds (victory, game over, save, load).
+  - Item and coin pickup sounds.
+  - Level up fanfare.
+- **UI Utilities**: `ui/uiUtils.ts` with shared rendering helpers.
+  - HP/MP/XP bar rendering with gradients.
+  - Panel rendering with decorative borders.
+  - Text with shadow rendering.
+  - Character stat block component.
+- **Documentation**: Comprehensive README.md.
+  - Feature overview.
+  - Control reference (keyboard and gamepad).
+  - Build and development instructions.
+  - Project structure documentation.
+
+### Changed
+- Title menu renamed "Start" to "New Game".
+- Battle defeat now transitions to Game Over scene.
+- All menus now play navigation sounds.
+
 ## [0.11.0] - 2025-12-16 (Milestone 11: Content & Balance)
 ### Added
 - **Enemy Bestiary**: `web/data/enemies.json` with comprehensive enemy data.

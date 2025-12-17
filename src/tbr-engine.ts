@@ -16,6 +16,8 @@ import { saveLoad } from "./world/saveLoad.js";
 import { battle } from "./world/battle.js";
 import { gameMenu } from "./world/gameMenu.js";
 import { shop } from "./world/shop.js";
+import { gameOver } from "./world/gameOver.js";
+import { victory } from "./world/victory.js";
 // RPG systems - import to initialize
 import { initializeDefaultParty } from "./rpg/party.js";
 import { giveStarterItems } from "./rpg/inventory.js";
@@ -219,6 +221,8 @@ engine.register("saveLoad", saveLoad);
 engine.register("battle", battle);
 engine.register("gameMenu", gameMenu);
 engine.register("shop", shop);
+engine.register("gameOver", gameOver);
+engine.register("victory", victory);
 
 // Expose engine for vanilla HTML bootstrapping
 (window as any).engine = engine;
