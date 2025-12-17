@@ -2,9 +2,10 @@
  * Factory Module Index
  * --------------------------------------
  * Re-exports all factory classes and utilities.
+ * Includes both legacy (hardcoded) and JSON-based factories.
  */
 
-// Item Factory
+// Legacy Item Factory (hardcoded templates)
 export {
 	Material,
 	MATERIAL_PROPERTIES,
@@ -19,7 +20,7 @@ export {
 	generateFactoryItems,
 } from "./itemFactory.js";
 
-// Equipment Set Factory
+// Legacy Equipment Set Factory
 export {
 	EquipmentTier,
 	TIER_MATERIALS,
@@ -33,7 +34,7 @@ export {
 	getStarterSetId,
 } from "./equipmentSetFactory.js";
 
-// Character Factory
+// Legacy Character Factory
 export {
 	CHARACTER_TEMPLATES,
 	type CharacterTemplate,
@@ -41,3 +42,27 @@ export {
 	CharacterFactory,
 	quickCreateCharacter,
 } from "./characterFactory.js";
+
+// ============================================================
+// JSON-based Factories (data-driven)
+// ============================================================
+
+// JSON Item Factory
+export { ItemFactoryJSON } from "./itemFactoryJSON.js";
+
+// JSON Equipment Set Factory
+export {
+	type EquipmentSetJSON,
+	type SetBonusJSON,
+	EQUIPMENT_SETS_JSON,
+	EquipmentSetFactoryJSON,
+	initializeEquipmentSetsJSON,
+	getStarterSetIdJSON,
+} from "./equipmentSetFactoryJSON.js";
+
+// JSON Character Factory
+export {
+	type CharacterCreateOptionsJSON,
+	CharacterFactoryJSON,
+	quickCreateCharacterJSON,
+} from "./characterFactoryJSON.js";

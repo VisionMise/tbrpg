@@ -1,0 +1,335 @@
+{
+  "$schema": "./schemas/items.schema.json",
+  "consumables": [
+    {
+      "id": "potion",
+      "name": "Potion",
+      "description": "Restores 50 HP.",
+      "rarity": "common",
+      "buyPrice": 50,
+      "stackLimit": 99,
+      "effect": { "type": "heal_hp", "value": 50 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "hi_potion",
+      "name": "Hi-Potion",
+      "description": "Restores 150 HP.",
+      "rarity": "uncommon",
+      "buyPrice": 200,
+      "stackLimit": 99,
+      "effect": { "type": "heal_hp", "value": 150 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "mega_potion",
+      "name": "Mega-Potion",
+      "description": "Restores 500 HP.",
+      "rarity": "rare",
+      "buyPrice": 800,
+      "stackLimit": 99,
+      "effect": { "type": "heal_hp", "value": 500 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "description": "Fully restores HP and MP.",
+      "rarity": "legendary",
+      "buyPrice": 5000,
+      "stackLimit": 99,
+      "effect": { "type": "heal_hp", "value": 9999 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "ether",
+      "name": "Ether",
+      "description": "Restores 30 MP.",
+      "rarity": "common",
+      "buyPrice": 100,
+      "stackLimit": 99,
+      "effect": { "type": "heal_mp", "value": 30 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "hi_ether",
+      "name": "Hi-Ether",
+      "description": "Restores 100 MP.",
+      "rarity": "uncommon",
+      "buyPrice": 400,
+      "stackLimit": 99,
+      "effect": { "type": "heal_mp", "value": 100 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "antidote",
+      "name": "Antidote",
+      "description": "Cures poison.",
+      "rarity": "common",
+      "buyPrice": 30,
+      "stackLimit": 99,
+      "effect": { "type": "cure_status", "value": 0 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "phoenix_down",
+      "name": "Phoenix Down",
+      "description": "Revives a KO'd ally with 25% HP.",
+      "rarity": "rare",
+      "buyPrice": 500,
+      "stackLimit": 20,
+      "effect": { "type": "revive", "value": 0.25 },
+      "usableInBattle": true,
+      "usableInField": true
+    },
+    {
+      "id": "phoenix_feather",
+      "name": "Phoenix Feather",
+      "description": "Revives a KO'd ally with full HP.",
+      "rarity": "epic",
+      "buyPrice": 2000,
+      "stackLimit": 10,
+      "effect": { "type": "revive", "value": 1.0 },
+      "usableInBattle": true,
+      "usableInField": true
+    }
+  ],
+  "weaponTemplates": [
+    {
+      "id": "sword",
+      "type": "sword",
+      "baseName": "Sword",
+      "description": "A {material} blade, well-balanced for combat.",
+      "baseStats": { "str": 8 },
+      "basePrice": 150,
+      "compatibleMaterials": ["bronze", "iron", "steel", "silver", "mithril", "adamant"]
+    },
+    {
+      "id": "greatsword",
+      "type": "sword",
+      "baseName": "Greatsword",
+      "description": "A massive two-handed {material} sword.",
+      "baseStats": { "str": 14, "agi": -2 },
+      "basePrice": 250,
+      "compatibleMaterials": ["iron", "steel", "silver", "mithril", "adamant"]
+    },
+    {
+      "id": "dagger",
+      "type": "dagger",
+      "baseName": "Dagger",
+      "description": "A quick {material} blade for swift strikes.",
+      "baseStats": { "str": 4, "agi": 4, "lck": 2 },
+      "basePrice": 80,
+      "compatibleMaterials": ["bronze", "iron", "steel", "silver", "mithril"]
+    },
+    {
+      "id": "axe",
+      "type": "axe",
+      "baseName": "Axe",
+      "description": "A heavy {material} axe that cleaves through armor.",
+      "baseStats": { "str": 12, "agi": -1 },
+      "basePrice": 180,
+      "compatibleMaterials": ["bronze", "iron", "steel", "silver", "adamant"]
+    },
+    {
+      "id": "spear",
+      "type": "spear",
+      "baseName": "Spear",
+      "description": "A {material}-tipped spear with good reach.",
+      "baseStats": { "str": 7, "agi": 2 },
+      "basePrice": 120,
+      "compatibleMaterials": ["bronze", "iron", "steel", "mithril"]
+    },
+    {
+      "id": "staff",
+      "type": "staff",
+      "baseName": "Staff",
+      "description": "A {material} staff that channels magical energy.",
+      "baseStats": { "int": 8, "mnd": 4 },
+      "basePrice": 100,
+      "compatibleMaterials": ["oak", "ash", "yew", "crystal"]
+    },
+    {
+      "id": "rod",
+      "type": "staff",
+      "baseName": "Rod",
+      "description": "A short {material} rod for focused spellcasting.",
+      "baseStats": { "int": 10, "mnd": 2 },
+      "basePrice": 130,
+      "compatibleMaterials": ["oak", "ash", "yew", "crystal"]
+    },
+    {
+      "id": "bow",
+      "type": "bow",
+      "baseName": "Bow",
+      "description": "A {material} bow for ranged combat.",
+      "baseStats": { "str": 5, "agi": 5 },
+      "basePrice": 140,
+      "compatibleMaterials": ["oak", "ash", "yew"]
+    },
+    {
+      "id": "mace",
+      "type": "mace",
+      "baseName": "Mace",
+      "description": "A heavy {material} mace that crushes foes.",
+      "baseStats": { "str": 10, "mnd": 2 },
+      "basePrice": 160,
+      "compatibleMaterials": ["bronze", "iron", "steel", "silver"]
+    }
+  ],
+  "armorTemplates": [
+    {
+      "id": "plate_armor",
+      "type": "heavy",
+      "baseName": "Plate Armor",
+      "description": "Heavy {material} plate armor for maximum protection.",
+      "slot": "body",
+      "baseStats": { "def": 12, "agi": -3 },
+      "basePrice": 350,
+      "compatibleMaterials": ["bronze", "iron", "steel", "mithril", "adamant"]
+    },
+    {
+      "id": "chain_mail",
+      "type": "heavy",
+      "baseName": "Chain Mail",
+      "description": "Interlocking {material} rings provide solid defense.",
+      "slot": "body",
+      "baseStats": { "def": 8, "agi": -1 },
+      "basePrice": 200,
+      "compatibleMaterials": ["bronze", "iron", "steel", "mithril"]
+    },
+    {
+      "id": "vest",
+      "type": "light",
+      "baseName": "Vest",
+      "description": "A light {material} vest allowing freedom of movement.",
+      "slot": "body",
+      "baseStats": { "def": 5, "agi": 2 },
+      "basePrice": 120,
+      "compatibleMaterials": ["leather", "silk"]
+    },
+    {
+      "id": "robe",
+      "type": "robe",
+      "baseName": "Robe",
+      "description": "A {material} robe woven with magical threads.",
+      "slot": "body",
+      "baseStats": { "def": 3, "mnd": 5, "int": 2 },
+      "basePrice": 100,
+      "compatibleMaterials": ["cloth", "silk", "enchanted"]
+    },
+    {
+      "id": "helm",
+      "type": "helmet",
+      "baseName": "Helm",
+      "description": "A sturdy {material} helmet.",
+      "slot": "head",
+      "baseStats": { "def": 5 },
+      "basePrice": 100,
+      "compatibleMaterials": ["bronze", "iron", "steel", "mithril"]
+    },
+    {
+      "id": "cap",
+      "type": "hat",
+      "baseName": "Cap",
+      "description": "A light {material} cap.",
+      "slot": "head",
+      "baseStats": { "def": 2, "agi": 1 },
+      "basePrice": 50,
+      "compatibleMaterials": ["cloth", "leather", "silk"]
+    },
+    {
+      "id": "circlet",
+      "type": "hat",
+      "baseName": "Circlet",
+      "description": "A {material} circlet that enhances mental focus.",
+      "slot": "head",
+      "baseStats": { "def": 1, "int": 3, "mnd": 2 },
+      "basePrice": 80,
+      "compatibleMaterials": ["silver", "mithril", "crystal"]
+    },
+    {
+      "id": "shield",
+      "type": "shield",
+      "baseName": "Shield",
+      "description": "A {material} shield for blocking attacks.",
+      "slot": "offhand",
+      "baseStats": { "def": 6 },
+      "basePrice": 120,
+      "compatibleMaterials": ["wood", "bronze", "iron", "steel", "mithril"]
+    },
+    {
+      "id": "buckler",
+      "type": "shield",
+      "baseName": "Buckler",
+      "description": "A small {material} buckler for parrying.",
+      "slot": "offhand",
+      "baseStats": { "def": 3, "agi": 1 },
+      "basePrice": 80,
+      "compatibleMaterials": ["bronze", "iron", "steel"]
+    }
+  ],
+  "accessories": [
+    {
+      "id": "power_ring",
+      "name": "Power Ring",
+      "description": "A ring that boosts strength.",
+      "rarity": "uncommon",
+      "buyPrice": 500,
+      "slot": "accessory1",
+      "stats": { "str": 5 }
+    },
+    {
+      "id": "magic_ring",
+      "name": "Magic Ring",
+      "description": "A ring that boosts intelligence.",
+      "rarity": "uncommon",
+      "buyPrice": 500,
+      "slot": "accessory1",
+      "stats": { "int": 5 }
+    },
+    {
+      "id": "luck_pendant",
+      "name": "Luck Pendant",
+      "description": "A pendant that brings good fortune.",
+      "rarity": "rare",
+      "buyPrice": 1000,
+      "slot": "accessory2",
+      "stats": { "lck": 10 }
+    },
+    {
+      "id": "speed_boots",
+      "name": "Speed Boots",
+      "description": "Boots that increase agility.",
+      "rarity": "uncommon",
+      "buyPrice": 600,
+      "slot": "accessory1",
+      "stats": { "agi": 6 }
+    },
+    {
+      "id": "guardian_amulet",
+      "name": "Guardian Amulet",
+      "description": "An amulet that bolsters defense.",
+      "rarity": "rare",
+      "buyPrice": 800,
+      "slot": "accessory2",
+      "stats": { "def": 8 }
+    },
+    {
+      "id": "life_ring",
+      "name": "Life Ring",
+      "description": "A ring that increases maximum HP.",
+      "rarity": "rare",
+      "buyPrice": 1200,
+      "slot": "accessory1",
+      "stats": { "hp": 50 }
+    }
+  ]
+}

@@ -1,3 +1,20 @@
+## [0.7.1] - 2025-12-16 (JSON Data Files)
+### Added
+- **JSON Data Files**: Game data externalized to `web/data/` directory.
+  - `items.json`: Consumables, weapon templates, armor templates, accessories.
+  - `materials.json`: Material properties, rarity multipliers, equipment tiers.
+  - `characters.json`: Class definitions, character templates, starter party config.
+- **Data Loader**: `rpg/dataLoader.ts` for async loading of JSON game data.
+- **JSON Factories**: Data-driven versions of all factories.
+  - `ItemFactoryJSON`: Creates items from JSON templates.
+  - `EquipmentSetFactoryJSON`: Creates equipment sets from JSON data.
+  - `CharacterFactoryJSON`: Creates characters from JSON templates.
+
+### Changed
+- Engine now loads game data asynchronously before starting.
+- Title scene uses JSON-based `CharacterFactoryJSON`.
+- Both legacy (hardcoded) and JSON-based factories available.
+
 ## [0.7.0] - 2025-12-16 (Milestone 7: Factories & Equipment Sets)
 ### Added
 - **Item Factory**: `rpg/factories/itemFactory.ts` with template-based item generation.

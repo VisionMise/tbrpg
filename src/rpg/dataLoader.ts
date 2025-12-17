@@ -1,0 +1,294 @@
+/**
+ * Game Data Loader
+ * --------------------------------------
+ * Loads game configuration from JSON files in web/data/.
+ * Provides typed access to items, materials, characters, and other game data.
+ */
+
+import type { BaseStats } from "./stats.js";
+
+// ============================================================
+// JSON Data Types (matching JSON structure)
+// ============================================================
+
+/** Consumable item from JSON. */
+export interface ConsumableData {
+	id: string;
+	name: string;
+	description: string;
+	rarity: string;
+	buyPrice: number;
+	stackLimit: number;
+	effect: {
+		type: string;
+		value: number;
+		duration?: number;
+		stat?: string;
+	};
+	usableInBattle: boolean;
+	usableInField: boolean;
+}
+
+/** Weapon template from JSON. */
+export interface WeaponTemplateData {
+	id: string;
+	type: string;
+	baseName: string;
+	description: string;
+	baseStats: Partial<Record<keyof BaseStats, number>>;
+	basePrice: number;
+	allowedClasses?: string[];
+	compatibleMaterials: string[];
+}
+
+/** Armor template from JSON. */
+export interface ArmorTemplateData {
+	id: string;
+	type: string;
+	baseName: string;
+	description: string;
+	slot: string;
+	baseStats: Partial<Record<keyof BaseStats, number>>;
+	basePrice: number;
+	allowedClasses?: string[];
+	compatibleMaterials: string[];
+}
+
+/** Accessory item from JSON. */
+export interface AccessoryData {
+	id: string;
+	name: string;
+	description: string;
+	rarity: string;
+	buyPrice: number;
+	slot: string;
+	stats: Partial<Record<keyof BaseStats, number>>;
+}
+
+/** Items JSON file structure. */
+export interface ItemsData {
+	consumables: ConsumableData[];
+	weaponTemplates: WeaponTemplateData[];
+	armorTemplates: ArmorTemplateData[];
+	accessories: AccessoryData[];
+}
+
+/** Material properties from JSON. */
+export interface MaterialData {
+	name: string;
+	statMultiplier: number;
+	priceMultiplier: number;
+	rarity: string;
+	minLevel: number;
+	category: "metal" | "fabric" | "magic";
+}
+
+/** Equipment tier materials from JSON. */
+export interface TierMaterials {
+	metal: string;
+	fabric: string;
+	magic: string;
+}
+
+/** Materials JSON file structure. */
+export interface MaterialsData {
+	materials: Record<string, MaterialData>;
+	rarityMultipliers: Record<string, number>;
+	equipmentTiers: Record<string, TierMaterials>;
+}
+
+/** Class equipment config from JSON. */
+export interface ClassEquipmentData {
+	weapon: string;
+	weaponMaterial: "metal" | "magic";
+	offhand: string | null;
+	head: string;
+	body: string;
+	armorMaterial: "metal" | "fabric";
+}
+
+/** Character class data from JSON. */
+export interface ClassData {
+	name: string;
+	description: string;
+	baseStats: BaseStats;
+	growth: BaseStats;
+	equipment: ClassEquipmentData;
+}
+
+/** Character template from JSON. */
+export interface CharacterTemplateData {
+	defaultName: string;
+	class: string;
+	startingLevel: number;
+	startingSkills: string[];
+	description: string;
+}
+
+/** Characters JSON file structure. */
+export interface CharactersData {
+	classes: Record<string, ClassData>;
+	templates: Record<string, CharacterTemplateData>;
+	starterParty: string[];
+	xpConfig: {
+		base: number;
+		exponent: number;
+	};
+}
+
+// ============================================================
+// Data Loader
+// ============================================================
+
+/**
+ * Cached game data.
+ */
+let itemsData: ItemsData | null = null;
+let materialsData: MaterialsData | null = null;
+let charactersData: CharactersData | null = null;
+
+/**
+ * Base path for data files.
+ */
+const DATA_PATH = "./data";
+
+/**
+ * Load a JSON file from the data directory.
+ */
+async function loadJson<T>(filename: string): Promise<T> {
+	const response = await fetch(`${DATA_PATH}/${filename}`);
+	if (!response.ok) {
+		throw new Error(`Failed to load ${filename}: ${response.status}`);
+	}
+	return response.json() as Promise<T>;
+}
+
+/**
+ * Load all game data files.
+ * Call this during game initialization before using any data.
+ */
+export async function loadGameData(): Promise<void> {
+	const [items, materials, characters] = await Promise.all([
+		loadJson<ItemsData>("items.json"),
+		loadJson<MaterialsData>("materials.json"),
+		loadJson<CharactersData>("characters.json"),
+	]);
+
+	itemsData = items;
+	materialsData = materials;
+	charactersData = characters;
+
+	console.log("[DataLoader] Game data loaded successfully");
+}
+
+/**
+ * Check if game data has been loaded.
+ */
+export function isDataLoaded(): boolean {
+	return itemsData !== null && materialsData !== null && charactersData !== null;
+}
+
+/**
+ * Get items data (throws if not loaded).
+ */
+export function getItemsData(): ItemsData {
+	if (!itemsData) throw new Error("Items data not loaded. Call loadGameData() first.");
+	return itemsData;
+}
+
+/**
+ * Get materials data (throws if not loaded).
+ */
+export function getMaterialsData(): MaterialsData {
+	if (!materialsData) throw new Error("Materials data not loaded. Call loadGameData() first.");
+	return materialsData;
+}
+
+/**
+ * Get characters data (throws if not loaded).
+ */
+export function getCharactersData(): CharactersData {
+	if (!charactersData) throw new Error("Characters data not loaded. Call loadGameData() first.");
+	return charactersData;
+}
+
+// ============================================================
+// Convenience Accessors
+// ============================================================
+
+/**
+ * Get a consumable by ID.
+ */
+export function getConsumableData(id: string): ConsumableData | undefined {
+	return getItemsData().consumables.find(c => c.id === id);
+}
+
+/**
+ * Get a weapon template by ID.
+ */
+export function getWeaponTemplateData(id: string): WeaponTemplateData | undefined {
+	return getItemsData().weaponTemplates.find(w => w.id === id);
+}
+
+/**
+ * Get an armor template by ID.
+ */
+export function getArmorTemplateData(id: string): ArmorTemplateData | undefined {
+	return getItemsData().armorTemplates.find(a => a.id === id);
+}
+
+/**
+ * Get an accessory by ID.
+ */
+export function getAccessoryData(id: string): AccessoryData | undefined {
+	return getItemsData().accessories.find(a => a.id === id);
+}
+
+/**
+ * Get material data by ID.
+ */
+export function getMaterialData(id: string): MaterialData | undefined {
+	return getMaterialsData().materials[id];
+}
+
+/**
+ * Get rarity multiplier.
+ */
+export function getRarityMultiplier(rarity: string): number {
+	return getMaterialsData().rarityMultipliers[rarity] ?? 1.0;
+}
+
+/**
+ * Get equipment tier materials.
+ */
+export function getTierMaterials(tier: string): TierMaterials | undefined {
+	return getMaterialsData().equipmentTiers[tier];
+}
+
+/**
+ * Get class data by ID.
+ */
+export function getClassData(classId: string): ClassData | undefined {
+	return getCharactersData().classes[classId];
+}
+
+/**
+ * Get character template by ID.
+ */
+export function getCharacterTemplateData(templateId: string): CharacterTemplateData | undefined {
+	return getCharactersData().templates[templateId];
+}
+
+/**
+ * Get starter party template IDs.
+ */
+export function getStarterPartyIds(): string[] {
+	return getCharactersData().starterParty;
+}
+
+/**
+ * Get XP configuration.
+ */
+export function getXPConfig(): { base: number; exponent: number } {
+	return getCharactersData().xpConfig;
+}

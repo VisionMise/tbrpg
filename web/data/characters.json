@@ -1,0 +1,138 @@
+{
+  "$schema": "./schemas/characters.schema.json",
+  "classes": {
+    "fighter": {
+      "name": "Fighter",
+      "description": "High STR/DEF, low INT",
+      "baseStats": { "hp": 50, "mp": 10, "str": 12, "def": 10, "int": 4, "mnd": 6, "agi": 6, "lck": 5 },
+      "growth": { "hp": 12, "mp": 2, "str": 3, "def": 2.5, "int": 0.5, "mnd": 1, "agi": 1.5, "lck": 1 },
+      "equipment": {
+        "weapon": "sword",
+        "weaponMaterial": "metal",
+        "offhand": "shield",
+        "head": "helm",
+        "body": "chain_mail",
+        "armorMaterial": "metal"
+      }
+    },
+    "mage": {
+      "name": "Mage",
+      "description": "High INT/MND, low STR",
+      "baseStats": { "hp": 30, "mp": 40, "str": 4, "def": 5, "int": 14, "mnd": 10, "agi": 6, "lck": 6 },
+      "growth": { "hp": 6, "mp": 8, "str": 0.5, "def": 0.5, "int": 3.5, "mnd": 2, "agi": 1, "lck": 1.5 },
+      "equipment": {
+        "weapon": "staff",
+        "weaponMaterial": "magic",
+        "offhand": null,
+        "head": "circlet",
+        "body": "robe",
+        "armorMaterial": "fabric"
+      }
+    },
+    "thief": {
+      "name": "Thief",
+      "description": "High AGI/LCK, balanced others",
+      "baseStats": { "hp": 35, "mp": 15, "str": 8, "def": 6, "int": 6, "mnd": 6, "agi": 14, "lck": 12 },
+      "growth": { "hp": 8, "mp": 3, "str": 2, "def": 1, "int": 1, "mnd": 1, "agi": 3, "lck": 3 },
+      "equipment": {
+        "weapon": "dagger",
+        "weaponMaterial": "metal",
+        "offhand": null,
+        "head": "cap",
+        "body": "vest",
+        "armorMaterial": "fabric"
+      }
+    },
+    "cleric": {
+      "name": "Cleric",
+      "description": "High MND, balanced INT/DEF",
+      "baseStats": { "hp": 40, "mp": 30, "str": 6, "def": 8, "int": 8, "mnd": 12, "agi": 5, "lck": 6 },
+      "growth": { "hp": 9, "mp": 6, "str": 1, "def": 1.5, "int": 1.5, "mnd": 3, "agi": 1, "lck": 1.5 },
+      "equipment": {
+        "weapon": "mace",
+        "weaponMaterial": "metal",
+        "offhand": "shield",
+        "head": "helm",
+        "body": "robe",
+        "armorMaterial": "fabric"
+      }
+    },
+    "ranger": {
+      "name": "Ranger",
+      "description": "Balanced STR/AGI",
+      "baseStats": { "hp": 40, "mp": 20, "str": 10, "def": 7, "int": 6, "mnd": 7, "agi": 10, "lck": 8 },
+      "growth": { "hp": 9, "mp": 4, "str": 2.5, "def": 1.5, "int": 1, "mnd": 1.5, "agi": 2.5, "lck": 2 },
+      "equipment": {
+        "weapon": "bow",
+        "weaponMaterial": "magic",
+        "offhand": null,
+        "head": "cap",
+        "body": "vest",
+        "armorMaterial": "fabric"
+      }
+    },
+    "paladin": {
+      "name": "Paladin",
+      "description": "High DEF/MND, moderate STR",
+      "baseStats": { "hp": 45, "mp": 20, "str": 9, "def": 12, "int": 5, "mnd": 10, "agi": 4, "lck": 5 },
+      "growth": { "hp": 10, "mp": 4, "str": 2, "def": 3, "int": 0.5, "mnd": 2.5, "agi": 0.5, "lck": 1 },
+      "equipment": {
+        "weapon": "sword",
+        "weaponMaterial": "metal",
+        "offhand": "shield",
+        "head": "helm",
+        "body": "plate_armor",
+        "armorMaterial": "metal"
+      }
+    }
+  },
+  "templates": {
+    "hero": {
+      "defaultName": "Hero",
+      "class": "fighter",
+      "startingLevel": 1,
+      "startingSkills": ["attack"],
+      "description": "A brave warrior destined for greatness."
+    },
+    "mira": {
+      "defaultName": "Mira",
+      "class": "mage",
+      "startingLevel": 1,
+      "startingSkills": ["fire", "ice"],
+      "description": "A talented young mage with untapped potential."
+    },
+    "thane": {
+      "defaultName": "Thane",
+      "class": "thief",
+      "startingLevel": 1,
+      "startingSkills": ["steal", "backstab"],
+      "description": "A cunning rogue with quick hands."
+    },
+    "elena": {
+      "defaultName": "Elena",
+      "class": "cleric",
+      "startingLevel": 1,
+      "startingSkills": ["heal", "protect"],
+      "description": "A devoted healer serving the light."
+    },
+    "finn": {
+      "defaultName": "Finn",
+      "class": "ranger",
+      "startingLevel": 1,
+      "startingSkills": ["aim", "track"],
+      "description": "A skilled hunter from the northern woods."
+    },
+    "roland": {
+      "defaultName": "Roland",
+      "class": "paladin",
+      "startingLevel": 1,
+      "startingSkills": ["smite", "shield_bash"],
+      "description": "A holy knight sworn to protect the innocent."
+    }
+  },
+  "starterParty": ["hero", "mira", "elena", "thane"],
+  "xpConfig": {
+    "base": 100,
+    "exponent": 1.5
+  }
+}

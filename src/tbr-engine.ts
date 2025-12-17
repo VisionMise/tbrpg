@@ -18,6 +18,8 @@ import "./world/gameMenu.js";
 // RPG systems - import to initialize
 import { initializeDefaultParty } from "./rpg/party.js";
 import { giveStarterItems } from "./rpg/inventory.js";
+// Data loader for JSON game data
+import { loadGameData } from "./rpg/dataLoader.js";
 // Factory system - import to make available
 import "./rpg/factories/index.js";
 
@@ -211,9 +213,19 @@ export const engine = new tbrEngine();
 (window as any).engine = engine;
 
 // Single entry bootstrapping: initialize and start default scene when DOM is ready
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 	const canvas = document.getElementById("game") as HTMLCanvasElement | null;
 	if (!canvas) return;
+
+	// Load game data from JSON files before starting
+	try {
+		await loadGameData();
+		console.log("[Engine] Game data loaded");
+	} catch (err) {
+		console.error("[Engine] Failed to load game data:", err);
+		return;
+	}
+
 	engine.init(canvas, 320, 180);
 	engine.start("title");
 });
