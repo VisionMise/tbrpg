@@ -136,6 +136,39 @@ export interface CharactersData {
 	};
 }
 
+/** Shop inventory item from JSON. */
+export interface ShopInventoryItem {
+	itemId: string;
+	stock: number;
+}
+
+/** Shop dialog messages from JSON. */
+export interface ShopDialogData {
+	greeting: string;
+	buy: string;
+	sell: string;
+	thanks: string;
+	noMoney: string;
+	noStock: string;
+}
+
+/** Shop definition from JSON. */
+export interface ShopData {
+	id: string;
+	name: string;
+	type: "general" | "weapon" | "armor" | "inn" | "magic";
+	buyMarkup: number;
+	sellMarkdown: number;
+	inventory: ShopInventoryItem[];
+	dialog: ShopDialogData;
+	restCost?: number;
+}
+
+/** Shops JSON file structure. */
+export interface ShopsData {
+	shops: ShopData[];
+}
+
 // ============================================================
 // Data Loader
 // ============================================================
@@ -146,6 +179,7 @@ export interface CharactersData {
 let itemsData: ItemsData | null = null;
 let materialsData: MaterialsData | null = null;
 let charactersData: CharactersData | null = null;
+let shopsData: ShopsData | null = null;
 
 /**
  * Base path for data files.
@@ -168,15 +202,17 @@ async function loadJson<T>(filename: string): Promise<T> {
  * Call this during game initialization before using any data.
  */
 export async function loadGameData(): Promise<void> {
-	const [items, materials, characters] = await Promise.all([
+	const [items, materials, characters, shops] = await Promise.all([
 		loadJson<ItemsData>("items.json"),
 		loadJson<MaterialsData>("materials.json"),
 		loadJson<CharactersData>("characters.json"),
+		loadJson<ShopsData>("shops.json"),
 	]);
 
 	itemsData = items;
 	materialsData = materials;
 	charactersData = characters;
+	shopsData = shops;
 
 	console.log("[DataLoader] Game data loaded successfully");
 }
@@ -185,7 +221,7 @@ export async function loadGameData(): Promise<void> {
  * Check if game data has been loaded.
  */
 export function isDataLoaded(): boolean {
-	return itemsData !== null && materialsData !== null && charactersData !== null;
+	return itemsData !== null && materialsData !== null && charactersData !== null && shopsData !== null;
 }
 
 /**
@@ -210,6 +246,14 @@ export function getMaterialsData(): MaterialsData {
 export function getCharactersData(): CharactersData {
 	if (!charactersData) throw new Error("Characters data not loaded. Call loadGameData() first.");
 	return charactersData;
+}
+
+/**
+ * Get shops data (throws if not loaded).
+ */
+export function getShopsData(): ShopsData {
+	if (!shopsData) throw new Error("Shops data not loaded. Call loadGameData() first.");
+	return shopsData;
 }
 
 // ============================================================
@@ -291,4 +335,18 @@ export function getStarterPartyIds(): string[] {
  */
 export function getXPConfig(): { base: number; exponent: number } {
 	return getCharactersData().xpConfig;
+}
+
+/**
+ * Get shop data by ID.
+ */
+export function getShopData(shopId: string): ShopData | undefined {
+	return getShopsData().shops.find(s => s.id === shopId);
+}
+
+/**
+ * Get all shop IDs.
+ */
+export function getAllShopIds(): string[] {
+	return getShopsData().shops.map(s => s.id);
 }

@@ -1,0 +1,116 @@
+{
+  "$schema": "./schemas/shops.schema.json",
+  "shops": [
+    {
+      "id": "general_store",
+      "name": "General Store",
+      "type": "general",
+      "buyMarkup": 1.0,
+      "sellMarkdown": 0.5,
+      "inventory": [
+        { "itemId": "potion", "stock": -1 },
+        { "itemId": "hi_potion", "stock": -1 },
+        { "itemId": "ether", "stock": -1 },
+        { "itemId": "antidote", "stock": -1 },
+        { "itemId": "phoenix_down", "stock": 5 }
+      ],
+      "dialog": {
+        "greeting": "Welcome to my shop! What can I get for you?",
+        "buy": "What would you like to buy?",
+        "sell": "What would you like to sell?",
+        "thanks": "Thank you! Come again!",
+        "noMoney": "Sorry, you don't have enough gold.",
+        "noStock": "Sorry, that item is out of stock."
+      }
+    },
+    {
+      "id": "weapon_shop",
+      "name": "Weapon Shop",
+      "type": "weapon",
+      "buyMarkup": 1.0,
+      "sellMarkdown": 0.5,
+      "inventory": [
+        { "itemId": "bronze_sword", "stock": -1 },
+        { "itemId": "bronze_dagger", "stock": -1 },
+        { "itemId": "bronze_axe", "stock": -1 },
+        { "itemId": "bronze_spear", "stock": -1 },
+        { "itemId": "oak_staff", "stock": -1 },
+        { "itemId": "oak_bow", "stock": -1 },
+        { "itemId": "bronze_mace", "stock": -1 },
+        { "itemId": "iron_sword", "stock": 3 },
+        { "itemId": "iron_dagger", "stock": 3 }
+      ],
+      "dialog": {
+        "greeting": "Looking for something sharp? Check out my wares!",
+        "buy": "We have the finest weapons!",
+        "sell": "Looking to sell your old weapons?",
+        "thanks": "May your blade strike true!",
+        "noMoney": "That's a fine weapon, but you'll need more gold.",
+        "noStock": "That item is sold out."
+      }
+    },
+    {
+      "id": "armor_shop",
+      "name": "Armor Shop",
+      "type": "armor",
+      "buyMarkup": 1.0,
+      "sellMarkdown": 0.5,
+      "inventory": [
+        { "itemId": "leather_vest", "stock": -1 },
+        { "itemId": "bronze_chain_mail", "stock": -1 },
+        { "itemId": "cloth_robe", "stock": -1 },
+        { "itemId": "leather_cap", "stock": -1 },
+        { "itemId": "bronze_helm", "stock": -1 },
+        { "itemId": "wood_shield", "stock": -1 },
+        { "itemId": "bronze_shield", "stock": -1 }
+      ],
+      "dialog": {
+        "greeting": "Protection is worth every coin! What'll it be?",
+        "buy": "We have the best protection!",
+        "sell": "Trading in your old gear?",
+        "thanks": "Stay safe out there!",
+        "noMoney": "Quality armor isn't cheap, friend.",
+        "noStock": "We're out of that one."
+      }
+    },
+    {
+      "id": "inn",
+      "name": "Restful Inn",
+      "type": "inn",
+      "buyMarkup": 1.0,
+      "sellMarkdown": 0.5,
+      "restCost": 50,
+      "inventory": [],
+      "dialog": {
+        "greeting": "Welcome, weary traveler! Rest here for 50 gold?",
+        "buy": "",
+        "sell": "",
+        "thanks": "Sweet dreams!",
+        "noMoney": "Sorry, the inn isn't free.",
+        "noStock": ""
+      }
+    }
+  ],
+  "shopTypes": {
+    "general": {
+      "name": "General Store",
+      "canBuyCategories": ["consumable", "material"],
+      "canSellCategories": ["consumable", "material", "keyitem"]
+    },
+    "weapon": {
+      "name": "Weapon Shop",
+      "canBuyCategories": ["weapon"],
+      "canSellCategories": ["weapon"]
+    },
+    "armor": {
+      "name": "Armor Shop",
+      "canBuyCategories": ["armor", "shield", "accessory"],
+      "canSellCategories": ["armor", "shield", "accessory"]
+    },
+    "inn": {
+      "name": "Inn",
+      "canBuyCategories": [],
+      "canSellCategories": []
+    }
+  }
+}

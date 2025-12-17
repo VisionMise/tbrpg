@@ -15,6 +15,7 @@ import "./world/title.js";
 import "./world/saveLoad.js";
 import "./world/battle.js";
 import "./world/gameMenu.js";
+import "./world/shop.js";
 // RPG systems - import to initialize
 import { initializeDefaultParty } from "./rpg/party.js";
 import { giveStarterItems } from "./rpg/inventory.js";
@@ -22,6 +23,8 @@ import { giveStarterItems } from "./rpg/inventory.js";
 import { loadGameData } from "./rpg/dataLoader.js";
 // Factory system - import to make available
 import "./rpg/factories/index.js";
+// Merchant system - import to initialize shop types
+import { initShopTypes } from "./rpg/merchant.js";
 
 class tbrEngine {
 	/** Canvas element used for rendering (device-pixel sized). */
@@ -220,6 +223,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 	// Load game data from JSON files before starting
 	try {
 		await loadGameData();
+		initShopTypes(); // Initialize shop type definitions
 		console.log("[Engine] Game data loaded");
 	} catch (err) {
 		console.error("[Engine] Failed to load game data:", err);

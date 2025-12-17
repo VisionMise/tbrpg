@@ -1,3 +1,21 @@
+## [0.8.0] - 2025-12-16 (Milestone 8: Merchants & Economy)
+### Added
+- **Shop Data**: `web/data/shops.json` with shop definitions (general, weapon, armor, inn).
+- **Merchant System**: `rpg/merchant.ts` with Shop class for buy/sell operations.
+  - Buy/sell pricing with shop-specific markups and markdowns.
+  - Stock tracking for limited items.
+  - Inn rest functionality for party healing.
+- **Shop Scene**: `world/shop.ts` with buy/sell menus and gold display.
+  - Multi-mode menu (Buy, Sell, Exit).
+  - Item descriptions in selection panels.
+  - Message overlay for transaction results.
+- **Merchant NPCs**: Extended NPC class with `shopId` property.
+- **Data Loader Update**: Added shops data loading and typed accessors.
+
+### Changed
+- Engine now initializes shop types after loading game data.
+- Shop types define which item categories can be bought/sold.
+
 ## [0.7.1] - 2025-12-16 (JSON Data Files)
 ### Added
 - **JSON Data Files**: Game data externalized to `web/data/` directory.

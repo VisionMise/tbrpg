@@ -30,6 +30,8 @@ export interface NPCDefinition {
 	color?: string;
 	/** Whether NPC can be walked through. */
 	solid?: boolean;
+	/** If this NPC is a merchant, the shop ID to open. */
+	shopId?: string;
 }
 
 /**
@@ -48,6 +50,8 @@ export class NPC extends BaseGameObject {
 	public facing: Direction = Direction.Down;
 	/** Whether NPC blocks movement. */
 	public solid: boolean = true;
+	/** If this NPC is a merchant, the shop ID to open. */
+	public shopId: string | null = null;
 
 	// Movement state
 	private moveTimer = 0;
@@ -78,12 +82,20 @@ export class NPC extends BaseGameObject {
 		this.dialog = [...def.dialog];
 		this.color = def.color ?? "#ff00ff";
 		this.solid = def.solid ?? true;
+		this.shopId = def.shopId ?? null;
 
 		// Position in world coordinates
 		this.position.x = tileX * tileSize + tileSize / 2;
 		this.position.y = tileY * tileSize + tileSize / 2;
 		this.targetTileX = tileX;
 		this.targetTileY = tileY;
+	}
+
+	/**
+	 * Check if this NPC is a merchant.
+	 */
+	isMerchant(): boolean {
+		return this.shopId !== null;
 	}
 
 	/**
