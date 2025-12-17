@@ -1,3 +1,31 @@
+## [0.9.0] - 2025-12-16 (Milestone 9: Skills & Abilities)
+### Added
+- **Skill System**: `rpg/skills.ts` with comprehensive skill mechanics.
+  - Skill types: Physical, Magic, Healing, Support, Debuff.
+  - Skill targets: SingleEnemy, AllEnemies, Self, SingleAlly, AllAllies, SingleAny.
+  - Elements: Fire, Ice, Lightning, Earth, Wind, Water, Light, Dark, None.
+  - Status effects: Poison, Burn, Freeze, Paralyze, Sleep, Blind, Silence, Slow, Haste, Protect, Shell, Regen, Berserk.
+  - Damage calculation formulas for physical, magical, and healing skills.
+  - Accuracy checks with LCK/AGI modifiers.
+  - Status effect application with chance rolls.
+- **Skills JSON Data**: `web/data/skills.json` with 30+ skill definitions.
+  - Basic skills: Attack, Defend (all classes).
+  - Fighter skills: Power Strike, Whirlwind.
+  - Mage skills: Fire, Blizzard, Thunder, Fira, Firaga, Haste, Slow.
+  - Thief skills: Steal, Backstab, Smoke Bomb, Mug, Poison Arrow.
+  - Cleric skills: Cure, Cura, Curaga, Protect, Shell, Esuna, Holy, Regen.
+  - Ranger skills: Aimed Shot, Rain of Arrows, Poison Arrow, Sleep Arrow.
+  - Paladin skills: Smite, Divine Shield, Lay on Hands.
+- **Skill Learning**: `learnSkill`, `knowsSkill`, `getClassId` in stats.ts.
+  - `learnSkillsForLevel()` learns all available skills up to character level.
+  - `initializeCharacterSkills()` for new character setup.
+- **Data Loader Update**: Skills data loading with typed accessors.
+
+### Changed
+- Battle logic now uses new SKILLS registry with fallback to DEFAULT_SKILLS.
+- Battle menu shows skills from new skill system with proper MP costs.
+- Skill damage uses new calculation formulas with stat mapping.
+
 ## [0.8.0] - 2025-12-16 (Milestone 8: Merchants & Economy)
 ### Added
 - **Shop Data**: `web/data/shops.json` with shop definitions (general, weapon, armor, inn).

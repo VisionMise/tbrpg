@@ -7,6 +7,7 @@
 import { MenuBase } from "../ui/menuBase.js";
 import { Action, FrameInput } from "../types.js";
 import { ActionType, CombatEntity, DEFAULT_SKILLS, TargetType } from "./battleTypes.js";
+import { SKILLS, SkillTarget } from "../rpg/skills.js";
 
 /**
  * Menu state for multi-level battle menus.
@@ -54,6 +55,46 @@ class MainBattleMenu extends MenuBase {
 }
 
 /**
+ * Look up a skill by ID from both skill registries.
+ */
+function lookupSkill(skillId: string): { name: string; mpCost: number; targetType: TargetType } | null {
+	// Try new skills system first
+	const newSkill = SKILLS[skillId];
+	if (newSkill) {
+		return {
+			name: newSkill.name,
+			mpCost: newSkill.mpCost,
+			targetType: convertTargetType(newSkill.target),
+		};
+	}
+	// Fall back to default skills
+	const legacySkill = DEFAULT_SKILLS[skillId];
+	if (legacySkill) {
+		return {
+			name: legacySkill.name,
+			mpCost: legacySkill.mpCost,
+			targetType: legacySkill.targetType,
+		};
+	}
+	return null;
+}
+
+/**
+ * Convert new SkillTarget to legacy TargetType.
+ */
+function convertTargetType(target: SkillTarget): TargetType {
+	switch (target) {
+		case SkillTarget.SingleEnemy: return TargetType.SingleEnemy;
+		case SkillTarget.AllEnemies: return TargetType.AllEnemies;
+		case SkillTarget.SingleAlly: return TargetType.SingleAlly;
+		case SkillTarget.AllAllies: return TargetType.AllAllies;
+		case SkillTarget.Self: return TargetType.Self;
+		case SkillTarget.SingleAny: return TargetType.SingleEnemy; // Default to enemy
+		default: return TargetType.SingleEnemy;
+	}
+}
+
+/**
  * Skill selection menu.
  */
 class SkillMenu extends MenuBase {
@@ -72,7 +113,7 @@ class SkillMenu extends MenuBase {
 		const skillIds: string[] = [];
 
 		for (const skillId of entity.skills) {
-			const skill = DEFAULT_SKILLS[skillId];
+			const skill = lookupSkill(skillId);
 			if (skill) {
 				items.push(`${skill.name} (${skill.mpCost} MP)`);
 				skillIds.push(skillId);
@@ -216,7 +257,7 @@ export class BattleMenuSystem {
 	 * Handle skill selection.
 	 */
 	private handleSkillSelect(skillId: string): void {
-		const skill = DEFAULT_SKILLS[skillId];
+		const skill = lookupSkill(skillId);
 		if (!skill) return;
 
 		// Check MP

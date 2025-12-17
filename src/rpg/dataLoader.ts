@@ -169,6 +169,29 @@ export interface ShopsData {
 	shops: ShopData[];
 }
 
+/** Skill definition from JSON. */
+export interface SkillData {
+	id: string;
+	name: string;
+	description: string;
+	type: string;
+	element: string;
+	mpCost: number;
+	power: number;
+	accuracy: number;
+	target: string;
+	statusEffect?: string;
+	statusChance?: number;
+	statusDuration?: number;
+	learnLevel: number;
+	learnableBy: string[];
+}
+
+/** Skills JSON file structure. */
+export interface SkillsData {
+	skills: SkillData[];
+}
+
 // ============================================================
 // Data Loader
 // ============================================================
@@ -180,6 +203,7 @@ let itemsData: ItemsData | null = null;
 let materialsData: MaterialsData | null = null;
 let charactersData: CharactersData | null = null;
 let shopsData: ShopsData | null = null;
+let skillsData: SkillsData | null = null;
 
 /**
  * Base path for data files.
@@ -202,17 +226,19 @@ async function loadJson<T>(filename: string): Promise<T> {
  * Call this during game initialization before using any data.
  */
 export async function loadGameData(): Promise<void> {
-	const [items, materials, characters, shops] = await Promise.all([
+	const [items, materials, characters, shops, skills] = await Promise.all([
 		loadJson<ItemsData>("items.json"),
 		loadJson<MaterialsData>("materials.json"),
 		loadJson<CharactersData>("characters.json"),
 		loadJson<ShopsData>("shops.json"),
+		loadJson<SkillsData>("skills.json"),
 	]);
 
 	itemsData = items;
 	materialsData = materials;
 	charactersData = characters;
 	shopsData = shops;
+	skillsData = skills;
 
 	console.log("[DataLoader] Game data loaded successfully");
 }
@@ -221,7 +247,7 @@ export async function loadGameData(): Promise<void> {
  * Check if game data has been loaded.
  */
 export function isDataLoaded(): boolean {
-	return itemsData !== null && materialsData !== null && charactersData !== null && shopsData !== null;
+	return itemsData !== null && materialsData !== null && charactersData !== null && shopsData !== null && skillsData !== null;
 }
 
 /**
@@ -349,4 +375,42 @@ export function getShopData(shopId: string): ShopData | undefined {
  */
 export function getAllShopIds(): string[] {
 	return getShopsData().shops.map(s => s.id);
+}
+
+/**
+ * Get skills data (throws if not loaded).
+ */
+export function getSkillsData(): SkillsData {
+	if (!skillsData) throw new Error("Skills data not loaded. Call loadGameData() first.");
+	return skillsData;
+}
+
+/**
+ * Get a skill by ID.
+ */
+export function getSkillData(id: string): SkillData | undefined {
+	return getSkillsData().skills.find(s => s.id === id);
+}
+
+/**
+ * Get all skills learnable by a specific class.
+ */
+export function getSkillsForClass(classId: string): SkillData[] {
+	return getSkillsData().skills.filter(s => s.learnableBy.includes(classId));
+}
+
+/**
+ * Get skills that can be learned at a specific level for a class.
+ */
+export function getSkillsAtLevel(classId: string, level: number): SkillData[] {
+	return getSkillsData().skills.filter(
+		s => s.learnableBy.includes(classId) && s.learnLevel === level
+	);
+}
+
+/**
+ * Get all skill IDs.
+ */
+export function getAllSkillIds(): string[] {
+	return getSkillsData().skills.map(s => s.id);
 }

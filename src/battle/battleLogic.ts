@@ -15,7 +15,9 @@ import {
 	DEFAULT_SKILLS,
 	BattleState,
 	BattlePhase,
+	TargetType,
 } from "./battleTypes.js";
+import { SKILLS, SkillDefinition, SkillType, SkillTarget } from "../rpg/skills.js";
 
 /**
  * Calculate damage for an attack or skill.
@@ -75,6 +77,82 @@ export function calculateDamage(
 	}
 
 	return { damage: finalDamage, isCritical, isMiss: false };
+}
+
+/**
+ * Convert new SkillType to legacy DamageType.
+ */
+function skillTypeToDamageType(type: SkillType): DamageType {
+	switch (type) {
+		case SkillType.Physical: return DamageType.Physical;
+		case SkillType.Magic: return DamageType.Magical;
+		case SkillType.Healing: return DamageType.Healing;
+		default: return DamageType.None;
+	}
+}
+
+/**
+ * Look up a skill from the new SKILLS registry, falling back to DEFAULT_SKILLS.
+ * Returns the skill as a legacy Skill object for compatibility.
+ */
+function lookupSkill(skillId: string): Skill | undefined {
+	// Try new skills system first
+	const newSkill = SKILLS[skillId];
+	if (newSkill) {
+		return convertToLegacySkill(newSkill);
+	}
+	// Fall back to default skills
+	return DEFAULT_SKILLS[skillId];
+}
+
+/**
+ * Convert a SkillDefinition to legacy Skill format.
+ */
+function convertToLegacySkill(skill: SkillDefinition): Skill {
+	return {
+		id: skill.id,
+		name: skill.name,
+		description: skill.description,
+		mpCost: skill.mpCost,
+		damageType: skillTypeToDamageType(skill.type),
+		power: skill.power / 10, // New system uses larger power values
+		targetType: convertTargetType(skill.target),
+		statusEffect: skill.statusEffect && skill.statusChance ? {
+			type: convertStatusEffect(skill.statusEffect),
+			chance: skill.statusChance / 100,
+			duration: skill.statusDuration ?? 3,
+			strength: 5, // Default strength
+		} : undefined,
+	};
+}
+
+/**
+ * Convert new target type to legacy target type.
+ */
+function convertTargetType(target: SkillTarget): TargetType {
+	switch (target) {
+		case SkillTarget.SingleEnemy: return TargetType.SingleEnemy;
+		case SkillTarget.AllEnemies: return TargetType.AllEnemies;
+		case SkillTarget.SingleAlly: return TargetType.SingleAlly;
+		case SkillTarget.AllAllies: return TargetType.AllAllies;
+		case SkillTarget.Self: return TargetType.Self;
+		case SkillTarget.SingleAny: return TargetType.SingleEnemy;
+		default: return TargetType.SingleEnemy;
+	}
+}
+
+/**
+ * Convert new status effect to legacy status effect type.
+ */
+function convertStatusEffect(effect: string): StatusEffectType {
+	switch (effect) {
+		case "poison": return StatusEffectType.Poison;
+		case "regen": return StatusEffectType.Regen;
+		case "paralyze":
+		case "freeze":
+		case "sleep": return StatusEffectType.Stun;
+		default: return StatusEffectType.Poison;
+	}
 }
 
 /**
@@ -152,7 +230,8 @@ export function executeAction(
 			break;
 
 		case ActionType.Skill:
-			const skill = DEFAULT_SKILLS[action.skillId || ""];
+			// Look up skill from new system, fall back to legacy
+			const skill = lookupSkill(action.skillId || "");
 			if (!skill) {
 				results.push({
 					action,

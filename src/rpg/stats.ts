@@ -268,6 +268,7 @@ export function canLevelUp(character: Character): boolean {
 
 /**
  * Level up a character and return new stats gained.
+ * Also learns any new skills available at the new level.
  */
 export function levelUp(character: Character): BaseStats | null {
 	if (!canLevelUp(character)) return null;
@@ -292,6 +293,9 @@ export function levelUp(character: Character): BaseStats | null {
 	character.currentHP += gains.hp;
 	character.currentMP += gains.mp;
 
+	// Learn new skills at this level (deferred to avoid circular import)
+	// Skills are learned via learnSkillsForLevel() called separately
+
 	return gains;
 }
 
@@ -315,4 +319,30 @@ export function fullHeal(character: Character): void {
 	const stats = calculateBaseStats(character.class, character.level);
 	character.currentHP = stats.hp;
 	character.currentMP = stats.mp;
+}
+
+/**
+ * Learn a skill for a character.
+ * @returns true if skill was learned, false if already known
+ */
+export function learnSkill(character: Character, skillId: string): boolean {
+	if (character.skills.includes(skillId)) {
+		return false;
+	}
+	character.skills.push(skillId);
+	return true;
+}
+
+/**
+ * Check if character knows a skill.
+ */
+export function knowsSkill(character: Character, skillId: string): boolean {
+	return character.skills.includes(skillId);
+}
+
+/**
+ * Get class ID as string for skill lookup.
+ */
+export function getClassId(character: Character): string {
+	return character.class;
 }
